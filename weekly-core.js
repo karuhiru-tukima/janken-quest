@@ -10,7 +10,7 @@
  function season(now=Date.now()){const n=Math.floor((now-BASE)/WEEK),start=BASE+n*WEEK;return{id:'w'+n,index:n,mode:MODES[((n%4)+4)%4],start,end:start+WEEK};}
  function byId(id){if(!/^w-?\d+$/.test(id))throw Error('Invalid week');return season(BASE+Number(id.slice(1))*WEEK);}
  function rng(seed){let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=(Math.imul(h,1664525)+1013904223)|0;return(h>>>0)/4294967296;};}
- function reward(rank){return rank===1?1000:rank===2?700:rank===3?500:rank>=4&&rank<=10?300:0;}
+ function reward(rank){return rank===1?5000:rank===2?3000:rank===3?2000:rank>=4&&rank<=10?1000:0;}
  function valid(r,mode){const max={tower:9999,rogue:1000000,tournament:21,rush:1000000}[mode];return !!r&&Number.isInteger(r.progress)&&r.progress>=(mode==='tournament'?0:1)&&r.progress<=max&&Number.isInteger(r.turns)&&r.turns>=1&&r.turns<=1000000&&Number.isFinite(r.t)&&r.t>=0;}
  function better(a,b){return !b||a.progress>b.progress||a.progress===b.progress&&a.turns<b.turns;}
  function rank(records,uid,mode){const rows=records.filter(r=>valid(r,mode)).map(r=>({...r,n:String(r.n||'名無し').slice(0,12),me:r.uid===uid}));rows.sort((a,b)=>b.progress-a.progress||a.turns-b.turns||a.t-b.t||String(a.uid).localeCompare(String(b.uid),'en'));rows.forEach((r,i)=>r.rank=i+1);return{top:rows.slice(0,10),mine:rows.find(r=>r.me)||null,total:rows.length};}

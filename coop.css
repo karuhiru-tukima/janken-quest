@@ -61,3 +61,6 @@
 .coop-battle .coop-enemy-hands{grid-template-columns:repeat(4,minmax(0,1fr));width:40%;max-width:180px}.coop-battle .coop-enemy-hand{flex-direction:column;gap:0}
 .coop-ability-pop{width:calc(100% + 2px);min-width:0;padding:3px 1px}
 @media(max-height:730px){#coop-overlay[data-mode="battle"] .coop-hand-bubble{top:4px}.coop-ability-pop{padding:2px 1px}.coop-ability-pop>b{font-size:.56rem;line-height:1.2}}
+
+/* Selection headers scroll with the list; battle controls keep their existing layout. */
+#coop-overlay:not([data-mode="battle"]) .coop-header{position:static;top:auto;box-shadow:none}
