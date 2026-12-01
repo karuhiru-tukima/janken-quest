@@ -1,7 +1,7 @@
 /* Presentation metadata from the actual ability resolver; never part of match state. */
 (() => {
   'use strict';
-  const titles=['','鉄壁の拳','二刀の刃','癒しの掌','不屈の男','連撃の風','凪の構え','逆境の牙','岩の守り','返しの刃','封じの札','包みの掌','穿ちの刃','傷の炎','不動の拳','刻の構え','三つの型','一閃の刃','攻守の構え'];
+  const titles=['','鉄壁の拳','二刀の刃','癒しの掌','不屈の男','連撃の風','凪の構え','逆境の牙','岩の守り','返しの刃','封じの札','包みの掌','穿ちの刃','傷の炎','不動の拳','刻の構え','三つの型','一閃の刃','攻守の構え','後払い','盗む','わな','ギャンブルハンド'];
   function describe({before,player,out,h,bossHand}){
     const own=[...out.pre,...out.imp,...out.after].filter(x=>x.side==='A').map(x=>x.ev),has=k=>own.some(e=>e.k===k),ch=player.ch,result=out.res,effects=[];
     const add=(name,detail,kind='character')=>{if(!effects.some(e=>e.name===name&&e.detail===detail))effects.push({name,detail,kind});};
@@ -24,12 +24,13 @@
     if(ch===16){if(result==='win'&&h===1)ability('チョキの一撃を強化');else if(result==='draw'&&h===2&&has('heal'))ability('パーの型でHPを回復');else if(result==='lose'&&h===0&&has('counter'))ability('グーの型で反射した');}
     if(ch===17){if(!before.ichi&&player.ichi)ability(result==='win'?'一閃で大ダメージ':'一閃に失敗し、HPが1になった');else if(before.doom&&player.hp<=0&&result!=='win')ability('一閃の代償で倒れた');}
     if(ch===18&&before.mode!==player.mode)ability(player.mode==='def'?'防御モードに切り替えた':'攻撃モードに切り替えた');
+    if(ch>=19&&ch<=22){for(const line of out.lines){const plain=line.replace(/<[^>]+>/g,'');if(ch===19&&/後払い|帳消し/.test(plain)||ch===20&&plain.includes('盗む')||ch===21&&plain.includes('わな')||ch===22&&result==='win')ability(ch===22?'当たり・はずれの手を更新':plain);}}
     for(const e of own){
       if(e.k==='heal'&&!effects.some(x=>x.detail.includes('回復')))add('アルカナ回復','アルカナの効果でHPを回復','card');
       if(e.k==='judge')add('世界の加護','HP1で耐えて盾を得た','card');
       if(e.k==='lucky')add('幸運','ダメージを防いだ','card');
       if(e.k==='block'&&e.text?.startsWith('盾'))add('アルカナの盾',e.text,'card');
-      if(e.k==='fool'&&e.text&&!/^(刻の構え|攻撃モード|一閃)/.test(e.text))add(e.text.replace(/<[^>]*>/g,'').slice(0,40),'アルカナの効果が発動','card');
+      if(e.k==='fool'&&e.text&&!/^(刻の構え|攻撃モード|一閃|連勝・守り|その勢い)/.test(e.text))add(e.text.replace(/<[^>]*>/g,'').slice(0,40),'アルカナの効果が発動','card');
     }
     return effects;
   }

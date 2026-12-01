@@ -30,14 +30,14 @@
     return promise;
   }
   function keyOf(image) {
-    return image.dataset.motionKey || /\/chars\/(c\d+d?)\.png/.exec(image.src)?.[1];
+    return image.dataset.motionKey || /\/(?:chars|chars-extra-v2|standing-unified-v[12])\/(c\d+d?)\.png/.exec(image.src)?.[1];
   }
   function render(r, frame, shiftY = 0) {
     if (!r.atlas || r.drawn === frame + ':' + shiftY) return;
     r.drawn = frame + ':' + shiftY;
     const { config, pixels, width } = r.atlas;
     const [l, t, right, bottom, ox, oy] = config.frames[frame], scale = config.scale;
-    const x0 = PAD + 136, y0 = PAD + 314 + shiftY;
+    const x0 = PAD + 128, y0 = PAD + 310 + shiftY;
     r.out.fill(0);
     const xStart = Math.max(0, Math.floor(x0 + (l - ox) * scale));
     const xEnd = Math.min(W, Math.ceil(x0 + (right - ox) * scale));

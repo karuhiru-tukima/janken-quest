@@ -1,0 +1,9 @@
+.world-mode-help{margin:0 12px 10px;color:var(--dim);font-size:12px;line-height:1.6}
+.oath-trait:empty{display:none}
+.oath-trait{margin-top:5px;color:#ffd166;font-size:11px;line-height:1.5}
+.hands button{position:relative}
+.hand-rule{position:absolute;bottom:2px;left:2px;right:2px;padding:2px;background:#291a3de8;border:1px solid #bc88cb;color:#ffdaed;border-radius:3px;font-size:10px;line-height:1.25;white-space:normal}
+.hand-rule[hidden]{display:none}
+.hand-blocked{filter:saturate(.4);opacity:.65}
+.actor.story-enemy.slot0{right:12%}
+@media(min-width:1000px){.epanels.story-panels.two{grid-template-columns:1fr;align-content:start}}

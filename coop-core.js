@@ -24,19 +24,20 @@
       const p=s.players[i],pick=picks[i],bh=hand(s,i,salts),wasFirst=!p.ichi,old=copy(p);wins[i]=outcome(pick.h,bh)===1;
       const result=duel(p,bh,pick.h,b,s,salts.join('|')+'|'+i);s.players[i]=result.player;
       const actualHand=result.bossHand??bh;wins[i]=outcome(pick.h,actualHand)===1;
-      damage[i]=Math.max(0,result.damage);incoming[i]=Math.max(0,old.hp-result.player.hp);
+      damage[i]=Math.max(0,result.damage);const paid=result.debtPaid||0;let incomingScale=1;incoming[i]=Math.max(0,old.hp-result.player.hp-paid);
       if(p.ch===17&&wasFirst&&wins[i])damage[i]=Math.min(damage[i],old.atk*6);
       if(pick.a!=='attack')damage[i]*=pick.a==='guard'?.35:0;
-      if(pick.a==='guard'){incoming[i]*=.35;}
-      if(support.some((yes,j)=>yes&&j!==i))incoming[i]*=.7;
-      if(pat==='focus'){incoming[i]*=i===target?1.6:.25;}
-      if(pat==='lightning'&&s.turn%3===0)incoming[i]*=same?.5:1.8;
-      if(pat==='split')incoming[i]*=same?1.7:.45;
-      if(pat==='repeat'&&pick.h===s.last[i]){damage[i]*=.4;incoming[i]*=1.5;logs.push(`${i+1}人目の同じ型を読まれた！`);}
+      if(pick.a==='guard'){incoming[i]*=.35;incomingScale*=.35;}
+      if(support.some((yes,j)=>yes&&j!==i)){incoming[i]*=.7;incomingScale*=.7;}
+      if(pat==='focus'){const k=i===target?1.6:.25;incoming[i]*=k;incomingScale*=k;}
+      if(pat==='lightning'&&s.turn%3===0){const k=same?.5:1.8;incoming[i]*=k;incomingScale*=k;}
+      if(pat==='split'){const k=same?1.7:.45;incoming[i]*=k;incomingScale*=k;}
+      if(pat==='repeat'&&pick.h===s.last[i]){damage[i]*=.4;incoming[i]*=1.5;incomingScale*=1.5;logs.push(`${i+1}人目の同じ型を読まれた！`);}
       if(pat==='roles'&&((f.attackers.includes(i)&&pick.a!=='attack')||(!f.attackers.includes(i)&&pick.a!=='support'))){damage[i]*=.4;incoming[i]+=1;logs.push(`${i+1}人目に王冠の呪い！`);}
       if(pat==='bind'&&s.bound===i)damage[i]=0;
       // Preserve all original ability/card healing and lethal protection while scaling incoming hits.
-      if(old.hp-result.player.hp>0)s.players[i].hp=round(Math.max(0,old.hp-incoming[i]));
+      if(old.hp-result.player.hp>0)s.players[i].hp=round(Math.max(0,old.hp-incoming[i]-paid));
+      for(const debt of s.players[i].extra?.debts||[])if(debt.due===s.turn+1)debt.amount=round(debt.amount*incomingScale);
       logs.push(`${i+1}人目 ${C.hands[pick.h]}／${C.actions[pick.a]} → 敵 ${C.hands[actualHand]}（${wins[i]?'勝ち':pick.h===actualHand?'あいこ':'負け'}）`);
     }
     const both=wins.filter(Boolean).length>=scale.required;

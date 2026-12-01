@@ -31,7 +31,7 @@
           <p class="sub">相手：${c.enemies.map(k=>esc(TPL[k].name)).join(' → ')}</p><p class="sub">追加のお題：${esc(core.goalText(c))}（物語の進行には不要）</p>
           <p class="q-rewards">初回：${esc(rewardText(c))}</p><button type="button" class="btn${can?' primary':''}" data-q-chapter="${c.id}"${can?'':' disabled'}>${done?'もう一度読む・挑む':'物語を読む'}</button></section>`;
       }).join('');
-      openInfo('キャラ個別クエスト',`<div class="q-overview"><span class="badge">${face(s.id,core.complete(cs,s.id),core.framed(cs,s.id))}</span><div><b>${esc(s.name)}「${esc(s.title)}」</b><p class="sub">全18人・54話のうち ${q.cleared.length}話クリア／勲章 ${q.medals.length}/54</p></div></div>${picker}
+      openInfo('キャラ個別クエスト',`<div class="q-overview"><span class="badge">${face(s.id,core.complete(cs,s.id),core.framed(cs,s.id))}</span><div><b>${esc(s.name)}「${esc(s.title)}」</b><p class="sub">全${content.stories.length}人・${content.stories.length*3}話のうち ${q.cleared.length}話クリア／勲章 ${q.medals.length}/${content.stories.length*3}</p></div></div>${picker}
         ${live?.quest&&!live.over?`<button type="button" class="btn" id="q-resume">途中のクエストに戻る：${esc(core.of(live.quest.id).title)}</button>`:''}${cards}
         <p class="sub">装備中のカードで戦います。各話の初回報酬は一度だけ。お題は再挑戦でも達成できます。</p>`,[['報酬・タイトル背景','',()=>rewards(s.id)]]);
       $('q-character').onchange=()=>open(+$('q-character').value);
@@ -128,9 +128,9 @@
       openInfo(`第${c.number}話 クリア！`, `<div class="q-clear"><span class="badge">${face(s.id,core.complete(cs,s.id),core.framed(cs,s.id))}</span><h3>${esc(c.title)}</h3><p>${r.first?`+${r.coins}コイン`:'初回報酬は受け取り済みです'}</p>
         ${r.first?`<p>ホームのセリフ解放<br>「${esc(c.line)}」</p>`:''}<p>${r.newMedal?'★ お題の勲章を獲得！':state().medals.includes(c.id)?'★ お題達成済み':`お題：${esc(core.goalText(c))}　再挑戦できます`}</p>
         ${c.number===3?`<p>称号「${esc(s.honor)}」・別アイコン・専用登場演出を解放！</p>`:''}
-        ${core.framed(cs,s.id)?'<p>3話のお題達成：専用の飾り枠を解放！</p>':''}${r.all?`<p>全54話クリア！ 称号「${content.allTitle}」と18人のタイトル背景を解放！</p>`:''}</div>`,buttons);
+        ${core.framed(cs,s.id)?'<p>3話のお題達成：専用の飾り枠を解放！</p>':''}${r.all?`<p>全${content.stories.length*3}話クリア！ 称号「${content.allTitle}」を解放！</p>`:''}</div>`,buttons);
     }
-    function backgrounds() {return [{id:'default',name:'いつもの夜',owned:true},{id:'tower',name:'試練の塔・制覇の夜明け',owned:towerLoad().best>=50},{id:'stories',name:'十八の物語・旅の仲間たち',owned:core.all(getCS())}];}
+    function backgrounds() {return [{id:'default',name:'いつもの夜',owned:true},{id:'tower',name:'試練の塔・制覇の夜明け',owned:towerLoad().best>=50},{id:'stories',name:'十八の物語・旅の仲間たち',owned:core.legacyAll(getCS())}];}
     function backgroundOptions() {const q=state();return backgrounds().map(b=>`<option value="${b.id}"${q.background===b.id?' selected':''}${b.owned?'':' disabled'}>${b.name}${b.owned?'':'（未解放）'}</option>`).join('');}
     function chooseBackground(value) {
       if(!backgrounds().some(b=>b.id===value&&b.owned))return;
@@ -146,7 +146,7 @@
         <label class="pf-row">タイトル画面の背景<select id="q-background">${backgroundOptions()}</select></label>
         <p class="sub">塔50階突破で「制覇の夜明け」、全54話クリアで「旅の仲間たち」が解放されます。51階以降も塔に挑戦できます。</p>
         <button type="button" class="btn" id="q-background-preview">選んだ背景を見る</button>
-        <p>${core.all(cs)?'✓':'□'} 全54話：称号「${content.allTitle}」</p>`,[['クエストへ','',()=>open(id)]]);
+        <p>${core.all(cs)?'✓':'□'} 全${content.stories.length*3}話：称号「${content.allTitle}」</p>`,[['クエストへ','',()=>open(id)]]);
       $('q-background').onchange=()=>chooseBackground($('q-background').value);
       $('q-background-preview').onclick=previewBackground;
       if(done) {
@@ -155,7 +155,7 @@
       }
     }
     function titleArt(value) {
-      if(value==='stories')return `<img class="q-reward-title" src="img/quest-scenes/stories-title-v1.png" alt=""><div class="q-party-title" aria-hidden="true">${content.stories.map(s=>`<img src="img/chars/c${s.id}.png" alt="" loading="eager">`).join('')}</div>`;
+      if(value==='stories')return `<img class="q-reward-title" src="img/quest-scenes/stories-title-v1.png" alt=""><div class="q-party-title" aria-hidden="true">${content.stories.filter(s=>s.id<=18).map(s=>`<img src="img/chars/c${s.id}.png" alt="" loading="eager">`).join('')}</div>`;
       if(value==='tower')return '<img class="q-reward-title" src="img/quest-scenes/tower-title-v1.png" alt="">';
       return '';
     }

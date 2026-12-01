@@ -1,0 +1,15 @@
+/* Spark plan: existing Realtime Database, no Cloud Functions or billing changes. */
+(function(root){'use strict';
+ const C=root.JQWeeklyCore;
+ const update=Object.freeze({week:'update-2026-12-01',kind:'update',title:'アップデートのお知らせ',coins:500,createdAt:Date.UTC(2026,10,30,15),body:'いつもじゃんけんクエストを遊んでくれてありがとう！\n\n・期間限定チャレンジは3週間ごとに交代します。\n・冒険は分かれ道を選び、コインを集めてお店で強化。ボス突破で次の周へ進みます。\n・ボスラッシュは周回するたびに強くなり、3周目からボス2体戦になります。\n・大会は8人総当たりの全7試合。負けても最後まで挑戦できます。\n・キャラの絵とモーション、戦闘画面や通知を調整しました。\n\n更新記念に500コインをプレゼント！「受け取る」を押して受け取ってね。'});
+ function create(db,uid,timestamp){
+  const ref=db.ref('jq/users/'+uid),read=async path=>(await db.ref(path).once('value')).val();
+  const now=async()=>Date.now()+Number(await read('.info/serverTimeOffset')||0);
+  async function board(week){const s=C.byId(week),records=await read('jq/weekly/'+week+'/records');return C.rank(Object.entries(records||{}).map(([uid,r])=>({...r,uid})),uid,s.mode);}
+  async function submit(input){const s=C.season(await now());if(input.week!==s.id||!C.valid({...input,t:await now()},s.mode))throw Error('invalid-score');const result=await db.ref('jq/weekly/'+s.id+'/records/'+uid).transaction(old=>C.better(input,old)?{progress:input.progress,turns:input.turns,ch:input.ch,n:String(input.n||'名無し').slice(0,12),t:timestamp}:undefined);return{accepted:true,updated:result.committed};}
+  async function prizes(){const current=C.season(await now()),previous=C.season(current.start-1),claims=await read('jq/users/'+uid+'/weeklyClaims')||{},out=[{...update,claimed:!!claims[update.week]}],rank=await board(previous.id),me=rank.mine;if(me&&me.rank<=10)out.push({week:previous.id,kind:'ranking',title:'期間ランキング報酬',rank:me.rank,coins:C.reward(me.rank),createdAt:current.start,claimed:!!claims[previous.id]});return out;}
+  async function claim(id){const mails=await prizes(),mail=mails.find(m=>m.week===id);if(!mail)throw Error('no-reward');for(let attempt=0;attempt<5;attempt++){const user=(await ref.once('value')).val()||{data:{}};if(user.weeklyClaims?.[id])return{coins:0,cards:user.data?.['jq-cards']||'{}',already:true};let cards;try{cards=JSON.parse(user.data?.['jq-cards']||'{}');}catch{throw Error('save-invalid');}const transferred=id===update.week&&!!cards.weekly?.guestMailClaims?.[id],coins=transferred?0:mail.coins;cards.coins=Math.max(0,Math.floor(Number(cards.coins)||0))+coins;const rev=(user.walletRev||0)+1,receipt={coins:mail.coins,at:timestamp,rev,kind:mail.kind};if(mail.rank){receipt.rank=mail.rank;const season=C.byId(id);receipt.periodStart=season.start;receipt.periodEnd=season.end;}try{await ref.update({'data/jq-cards':JSON.stringify(cards),updatedAt:timestamp,walletRev:rev,['weeklyClaims/'+id]:receipt});const saved=(await ref.once('value')).val();return{coins,cards:saved.data['jq-cards'],already:transferred};}catch(error){if(!String(error?.code||error).toLowerCase().includes('permission'))throw error;}}throw Error('claim-busy');}
+  return{submit,board,prizes,claim};
+ }
+ root.JQFreeWeekly=Object.freeze({update,create});
+})(typeof window!=='undefined'?window:globalThis);

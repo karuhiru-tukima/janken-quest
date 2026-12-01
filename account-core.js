@@ -226,6 +226,28 @@
       summary() { return hooks.summary ? hooks.summary() : null; },
       flush: () => bounded(drain(), 2200, null),
       async save() { if (hooks.save) await hooks.save(); await bounded(drain(), 2200, null); },
+      async receiveServerCards(operation) {
+        await ready;
+        if (!owner || identity(auth?.currentUser) !== owner || switching) throw new Error('Account unavailable');
+        switching = true; mask(true);
+        try {
+          if(hooks.save)await hooks.save();
+          await bounded(drain(),10000,null);
+          if(dirty.size)throw new Error('Save pending');
+          // Prevent an old automatic save from overwriting a server reward.
+          replaced=true;
+          const result=await operation();
+          if(typeof result.cards!=='string'||result.cards.length>LIMITS['jq-cards'])throw new Error('Invalid reward save');
+          const cards=JSON.parse(result.cards);
+          writeRaw(keyFor('jq-cards'),result.cards);
+          dirty.delete('jq-cards');persistDirty();
+          if(hooks.cards)hooks.cards(cards);
+          return result;
+        } catch(error) {
+          if(replaced)options.reload();
+          throw error;
+        } finally { replaced=false;switching=false;mask(false); }
+      },
       signIn(email, password) { return change(a => a.signInWithEmailAndPassword(email, password)); },
       register(email, password) { return change(a => a.createUserWithEmailAndPassword(email, password)); },
       registerWithGuest(email, password) {

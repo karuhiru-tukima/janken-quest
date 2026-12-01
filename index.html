@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow"><!-- 身内だけで遊ぶ間は、検索結果に出さない -->
 <script>
   // この版の番号。公開するたびに bump-version.ps1 で上げる（画像やファイルを版ごとに別のアドレスで読み、古い保存を使わないため）
-  window.JQ_VER = "2026-11-23-0001";
+  window.JQ_VER = "2026-12-01-0008";
   // 画像を変更していない更新では、再ダウンロードせず保存済みの画像を使う。
   window.JQ_ASSET_VER = "2026-11-08-0045";
-  window.JQ_MOTION_VER = "2026-11-08-0044";
+  window.JQ_MOTION_VER = "2026-12-01-0008";
   // 起動するたびに1回だけ、毎回ちがうアドレスで読み込み直して、保存された古いページ（GitHub Pages やホーム画面アプリ）を使わせない。
   // 版の番号を上げ忘れても更新が入る。?r= が付いているとき（読み直した後）や枠（view.html）の中では何もしない
   (function () {
@@ -1388,11 +1388,13 @@ body.on-home .wrap { padding-top: 10px; }
 @media (max-width: 599px) { .pm-vs { grid-template-columns: 1fr; } .pm-x { justify-self: center; } }
 </style>
 <link rel="stylesheet" href="account.css?v=2026-11-16-0052">
-<link rel="stylesheet" href="quest.css?v=2026-11-23-0001">
-<link rel="stylesheet" href="game-select.css?v=2026-11-23-0001">
-<script defer src="game-select.js?v=2026-11-23-0001"></script>
-<link rel="stylesheet" href="coop.css?v=2026-11-23-0001">
-<link rel="stylesheet" href="home-layout.css?v=2026-11-23-0001">
+<link rel="stylesheet" href="quest.css?v=2026-11-23-0002">
+<link rel="stylesheet" href="game-select.css?v=2026-11-23-0002">
+<script defer src="game-select.js?v=2026-11-23-0002"></script>
+<link rel="stylesheet" href="coop.css?v=2026-11-23-0002">
+<link rel="stylesheet" href="home-layout.css?v=2026-11-23-0002">
+<link rel="stylesheet" href="dark-route.css?v=2026-11-23-0002">
+<link rel="stylesheet" href="story-expansion.css?v=2026-11-29-0001">
 </head>
 <body>
 <!-- 起動画面：新しい版の確認と画像の読み込みが終わったら「タップしてはじめる」（ここで音も出せるようになる） -->
@@ -1424,9 +1426,10 @@ body.on-home .wrap { padding-top: 10px; }
     <button class="btn sm" id="tg-se" aria-pressed="true">効果音</button>
     <button class="btn sm" id="tg-bgm" aria-pressed="true">BGM</button>
     <button class="btn sm" id="tg-voice" aria-pressed="true" title="オンライン対戦のスタンプを声で読み上げる">ボイス</button>
-    <p class="sp-credit">ボイス：VOICEVOX:玄野武宏、VOICEVOX:九州そら、VOICEVOX:雨晴はう、VOICEVOX:白上虎太郎、VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり、VOICEVOX:青山龍星、VOICEVOX:麒ヶ島宗麟、VOICEVOX:剣崎雌雄、VOICEVOX:櫻歌ミコ、VOICEVOX:四国めたん、VOICEVOX:黒沢冴白、VOICEVOX:中部つるぎ、VOICEVOX:夜語トバリ、VOICEVOX:雀松朱司、VOICEVOX:暁記ミタマ、VOICEVOX:春歌ナナ</p><!-- ホームを1画面に収めるため、クレジットは設定の中に -->
+    <p class="sp-credit">ボイス：VOICEVOX:玄野武宏、VOICEVOX:九州そら、VOICEVOX:雨晴はう、VOICEVOX:白上虎太郎、VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり、VOICEVOX:青山龍星、VOICEVOX:麒ヶ島宗麟、VOICEVOX:剣崎雌雄、VOICEVOX:満別花丸、VOICEVOX:猫使ビィ、VOICEVOX:波音リツ、VOICEVOX:†聖騎士 紅桜†、VOICEVOX:櫻歌ミコ、VOICEVOX:四国めたん、VOICEVOX:黒沢冴白、VOICEVOX:中部つるぎ、VOICEVOX:夜語トバリ、VOICEVOX:雀松朱司、VOICEVOX:暁記ミタマ、VOICEVOX:春歌ナナ</p><!-- ホームを1画面に収めるため、クレジットは設定の中に -->
     </div></details>
     <button class="btn sm" id="tg-account">アカウント</button>
+    <button class="btn sm" id="tg-mailbox">メールボックス</button>
     <button class="btn sm sp-restart" id="tg-restart" title="進行を保存して、スタート・ログイン画面へ戻る">スタート・ログイン画面</button>
 
   </div>
@@ -1491,6 +1494,7 @@ body.on-home .wrap { padding-top: 10px; }
         <button class="btn primary" id="to-tower">試練の塔へ</button>
       </div>
       <h3 class="lobby-h"><span data-ico="swords"></span> ステージで戦う（CPUと対戦）</h3>
+      <div class="route-switch" role="group" aria-label="ステージのモード"><button class="btn" id="route-normal" aria-pressed="true">通常</button><button class="btn route-dark" id="route-dark" aria-pressed="false">裏モード</button></div><p class="route-description" id="route-description" hidden>表の各ワールドボスを倒すと、対応する裏ワールドが解放。裏はワールド内で順に挑戦。敵が強くなり、手のクセも変化。3ターンごとに闇の力を溜める。獲得コインは1.5倍。アルカナの配布はありません。</p>
       <div id="worlds" style="display:flex;flex-direction:column;gap:16px"></div>
       <details class="rules">
         <summary>ルール</summary>
@@ -1548,7 +1552,7 @@ body.on-home .wrap { padding-top: 10px; }
       </div>
       <div class="on-status" id="on-status" role="status"></div>
       <div class="row"><button class="btn" id="on-cancel" disabled>探すのをやめる</button><button class="btn" id="on-back">ロビー（対戦）へ戻る</button></div>
-      <p class="credit">スタンプのボイス：VOICEVOX:玄野武宏、VOICEVOX:九州そら、VOICEVOX:雨晴はう、VOICEVOX:白上虎太郎、VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり、VOICEVOX:青山龍星、VOICEVOX:麒ヶ島宗麟、VOICEVOX:剣崎雌雄、VOICEVOX:櫻歌ミコ、VOICEVOX:四国めたん、VOICEVOX:黒沢冴白、VOICEVOX:中部つるぎ、VOICEVOX:夜語トバリ、VOICEVOX:雀松朱司、VOICEVOX:暁記ミタマ、VOICEVOX:春歌ナナ</p>
+      <p class="credit">スタンプのボイス：VOICEVOX:玄野武宏、VOICEVOX:九州そら、VOICEVOX:雨晴はう、VOICEVOX:白上虎太郎、VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり、VOICEVOX:青山龍星、VOICEVOX:麒ヶ島宗麟、VOICEVOX:剣崎雌雄、VOICEVOX:満別花丸、VOICEVOX:猫使ビィ、VOICEVOX:波音リツ、VOICEVOX:†聖騎士 紅桜†、VOICEVOX:櫻歌ミコ、VOICEVOX:四国めたん、VOICEVOX:黒沢冴白、VOICEVOX:中部つるぎ、VOICEVOX:夜語トバリ、VOICEVOX:雀松朱司、VOICEVOX:暁記ミタマ、VOICEVOX:春歌ナナ</p>
     </div>
   </section>
 
@@ -1638,6 +1642,8 @@ body.on-home .wrap { padding-top: 10px; }
   // ドット絵の描画（art.js）は毎回ちがうアドレスで読み、古い保存を使わない（版の番号を上げ忘れても最新になる）
   document.write('<script src="art.js?r=' + Date.now() + '"><\/script>');
   document.write('<script src="character-atlases.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="party-character-atlases.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="motion-layout-party-v3.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="character-motion.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="visual-assets.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="visual-art.js?v=' + window.JQ_VER + '"><\/script>');
@@ -1645,6 +1651,8 @@ body.on-home .wrap { padding-top: 10px; }
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<link rel="stylesheet" href="weekly.css?v=2026-12-01-0008">
+<link rel="stylesheet" href="weekly-route.css?v=2026-12-01-0008">
 <script>
 // ▼ Firebase コンソールの「マイアプリ → SDK の設定と構成」の firebaseConfig をここに貼る
 const FIREBASE_CONFIG = {
@@ -1657,13 +1665,19 @@ const FIREBASE_CONFIG = {
 </script>
 
 <script>
+  document.write('<script src="extra-character-core.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="quest-content.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="quest-staging.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="extra-character-stories.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="quest-core.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="quest-art.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="story-expansion.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="story-enemy-art.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="battle-layout.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="quest-system.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="portrait-layout.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="menu-icons.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="dark-route.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="coop-content.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="coop-core.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="coop-lobby.js?v=' + window.JQ_VER + '"><\/script>');
@@ -1671,6 +1685,9 @@ const FIREBASE_CONFIG = {
   document.write('<script src="coop-stage.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="coop-system.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="tower-ranking.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="weekly-core.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="free-weekly.js?v=' + window.JQ_VER + '"><\/script>');
+  document.write('<script src="weekly-system.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="account-core.js?v=' + window.JQ_VER + '"><\/script>');
   document.write('<script src="account.js?v=' + window.JQ_VER + '"><\/script>');
 </script>
@@ -1687,13 +1704,12 @@ const enemyFace = tk => `<img class="pxi efc" data-enemy-key="${tk}" src="${JQAr
 // 顔アイコン：画像ファイルがあれば全身画の頭のあたりを拡大して見せる
 // アイコン：img/faces/c{id}.png（胸から上。目の高さと顔の大きさをそろえて切ったもの）があればそれ、なければ立ち絵の上のほう
 const charPreview = (key, label='') => {
-  const i = key === 'c18d' ? 18 : Math.max(0,Math.min(17,+key.slice(1)-1));
-  return '<span class="char-preview" data-preview-key="'+key+'" role="img" aria-label="'+label+'" style="background-position:'+(i%5*25)+'% '+(Math.floor(i/5)*100/3)+'%"></span>';
+  return '<img class="char-preview" data-preview-key="'+key+'" src="'+imgSrc('chars/'+key)+'" alt="'+label+'" style="background:none;object-fit:contain">';
 };
 const charFace = id => window.JQPortraits.face(id,imgSrc);
 // ---- 画像ファイル：img/list.json に載っている画像があれば、ドット絵の代わりに使う ----
 // chars/c1.png〜c9.png・enemies/<種類>.png（右向き・背景透過）、bg/w1.png〜w10.png・bg/home.png、ui/〜.png
-const IMGS = new Set(["chars/c1","chars/c2","chars/c3","chars/c4","chars/c5","chars/c6","chars/c7","chars/c8","chars/c9","chars/c10","chars/c11","chars/c12","chars/c13","chars/c14","chars/c15","chars/c16","chars/c17","chars/c18","chars/c18d","faces/c1","faces/c2","faces/c3","faces/c4","faces/c5","faces/c6","faces/c7","faces/c8","faces/c9","faces/c10","faces/c11","faces/c12","faces/c13","faces/c14","faces/c15","faces/c16","faces/c17","faces/c18"]);
+const IMGS = new Set(["chars/c19","chars/c20","chars/c21","chars/c22","chars/c1","chars/c2","chars/c3","chars/c4","chars/c5","chars/c6","chars/c7","chars/c8","chars/c9","chars/c10","chars/c11","chars/c12","chars/c13","chars/c14","chars/c15","chars/c16","chars/c17","chars/c18","chars/c18d","faces/c1","faces/c2","faces/c3","faces/c4","faces/c5","faces/c6","faces/c7","faces/c8","faces/c9","faces/c10","faces/c11","faces/c12","faces/c13","faces/c14","faces/c15","faces/c16","faces/c17","faces/c18"]);
 // コマ送りアニメ：img/anim/<c1 や frog>/<idle|G|C|P|win|lose|hurt|jump>.png（横に並んだ 128×160 のコマ）。list.json には "anim/c1/idle:6" の形で載せる
 const ANIMS = {}, ANIMW = {};
 // コマの時間：「演出：速い」では短くするが、動きを減らす設定で速くなってしまわないよう reduce は使わない
@@ -1748,7 +1764,14 @@ function setupFrames(a, set, base, widths) {
   idle(a);
 }
 const hasImg = p => IMGS.has(p);
-const imgSrc = p => "img/" + p + ".png?v=" + (window.JQ_ASSET_VER || window.JQ_VER);
+const imgSrc = p => {
+ if(p.startsWith("faces/party-soft-v3/"))return "img/"+p+".png?v="+window.JQ_VER;
+ const standing=/^chars\/(c(?:[1-9]|1[0-9]|2[0-2])d?)$/.exec(p);
+ if(standing)return 'img/standing-unified-v2/'+standing[1]+'.png?v='+window.JQ_VER;
+ const extra=/^(?:chars\/|faces\/normal-crop-v1\/)c(?:19|2[0-2])$/.test(p);
+ if(extra)p=p.replace('chars/','chars-extra-v2/').replace('faces/normal-crop-v1/','faces/normal-extra-v2/');
+ return "img/"+p+".png?v="+(extra?window.JQ_VER:(window.JQ_ASSET_VER||window.JQ_VER));
+};
 window.JQPortraits.ready = window.JQPortraits.preload(imgSrc);
 function applyPhoto(a) {
   const ak = a._kind === "p" ? `c${a._key}` : a._key;
@@ -1757,6 +1780,7 @@ function applyPhoto(a) {
   if (ANIMS[ak]) setupFrames(a, ANIMS[ak], `img/anim/${ak}`, ANIMW[ak]); // コマ送りは専用の立ち絵がない敵用
 }
 function applyStageBg(st, file) {
+ file=file.replace(/^bg\/w(\d+)$/,(_,n)=>"bg/w"+(window.JQStoryExpansion?.worlds.find(w=>w.no===+n)?.bg||n));
   const on = hasImg(file); st.classList.toggle("photo-bg", on);
   st.style.backgroundImage = on ? `url("${imgSrc(file)}")` : "";
 }
@@ -1974,12 +1998,13 @@ function preloadVoices(chs) {
 }
 function playEntryVoice(ch) {
   const story=window.JQQuestContent.stories.find(s=>s.id===ch);
-  if(story)playVoice(ch,"entry",story.entry);
+  const text=story?.entry||window.JQExtraCharacters.entry[ch];if(text)playVoice(ch,"entry",text);
 }
 
 /* ---- 予備のボイス（ブラウザの読み上げ機能）。キャラごとに声の高さ・速さ・声の種類を変える ---- */
 // g：m＝男性の声／f＝女性の声（その端末にある日本語の声から選ぶ）。v：同じ種類の声が複数あるとき何番目を使うか
 const VOICE = {
+  19:{g:"f",pitch:1.15,rate:1.05,v:0},20:{g:"m",pitch:1.05,rate:1.08,v:0},21:{g:"f",pitch:.9,rate:.95,v:0},22:{g:"m",pitch:.85,rate:1,v:0},
   1: { g: "m", pitch: 0.85, rate: 0.95, v: 0 }, 2: { g: "f", pitch: 1.15, rate: 1.15, v: 0 }, 3: { g: "f", pitch: 1.3, rate: 0.9, v: 1 },
   4: { g: "m", pitch: 0.6, rate: 1.1, v: 0 }, 5: { g: "f", pitch: 1.6, rate: 1.3, v: 2 }, 6: { g: "f", pitch: 1.0, rate: 0.8, v: 1 },
   7: { g: "m", pitch: 0.7, rate: 1.15, v: 0 }, 8: { g: "m", pitch: 0.45, rate: 0.8, v: 0 }, 9: { g: "m", pitch: 1.0, rate: 0.85, v: 0 },
@@ -2136,6 +2161,8 @@ const CHARS = [
   { id: 18, name: "カエデ", title: "攻守の構え", glyph: "転", color: "#f08a5a",
     ab: "<b>チョキ</b>で勝つと<b>攻撃モード</b>（攻撃力<b>+30%</b>）、<b>グー</b>で負けると<b>防御モード</b>（受けるダメージ<b>−30%</b>）。モードは1つだけで、新しいほうに切り替わる。" },
 ];
+CHARS.push(...window.JQExtraCharacters.characters);
+const EXTRA=window.JQExtraCharacters;
 const FORCE_CH = 11, PIERCE_CH = 12, SCAR_CH = 13, STEADY_CH = 14; // ツツミ：パー勝ちでグー強制／ウガチ：チョキ勝ちで守り・反射無視／ホムラ：被ダメで攻撃アップ
 // トキ：その相手と7手目から（あいこも数える）攻撃力+20%・被ダメ−15%
 const TOKI_CH = 15, TOKI_N = 7, TOKI_ATK = 0.2, TOKI_DEF = 0.15;
@@ -2163,6 +2190,9 @@ const sealedAbil = a => S.charId === SEAL_CH && SEAL_ABIL.has(a);
 const abilText = a => (sealedAbil(a) ? `<s class="sealed">${ABIL[a]}</s> <span class="sealtag">封印中</span>` : ABIL[a]);
 
 const ABIL = {
+ needG:'<b>グーの紋章</b>：グー以外で勝つとダメージ半減',needC:'<b>チョキの紋章</b>：チョキ以外で勝つとダメージ半減',needP:'<b>パーの紋章</b>：パー以外で勝つとダメージ半減',
+ needCycle:'<b>移ろう紋章</b>：3ターンごとに指定手がグー→チョキ→パーへ変化。指定以外の勝ちはダメージ半減',needDraw:'<b>忘却の紋章</b>：最初はグー。あいこで指定手が変化。指定以外の勝ちはダメージ半減',
+ handSeal:'<b>手封じ</b>：負けた手が次の2ターン使えない（1種類まで・更新式）',noRepeat:'<b>巡りの誓い</b>：この敵がいる間、同じ手を連続で出せない',oathBoss:'<b>三誓の主</b>：移ろう紋章。HP2/3以下で手封じ、1/3以下で連続使用禁止を追加',
   qcharge: "<b>溜め撃ち</b>：3ターンごとに力を溜め、次に勝った攻撃が1.8倍",
   rock: "<b>岩肌</b>：あいこで攻撃力の35%ダメージ",
   thunder: "<b>雷鳴</b>：あいこで攻撃力の50%ダメージ",
@@ -2236,6 +2266,7 @@ for (const v of window.JQQuestContent.variants) TPL[v.key] = Object.assign({}, T
   hint:v.ai.t === "bias" ? ["グーが多い", "チョキが多い", "パーが多い"][v.ai.w.indexOf(Math.max(...v.ai.w))] : v.ai.t === "cycle" ? "手を一定の順に回す" : v.ai.t === "beatLast" ? "こちらの前の手を読もうとする" : v.ai.t === "repeat" ? "同じ手を続けがち" : "勝った手を続ける",
   wait:false,
 });
+window.JQStoryExpansion?.install(TPL);
 for (const k in TPL) TPL[k].tk = k; // 種類名（ドット絵を選ぶのに使う）
 
 // ワールド定義。mode: solo = 1対1 / duo = 2体と1体ずつ勝負 / trio = 三人じゃんけん
@@ -2287,8 +2318,11 @@ const WORLDS = [
   { no: 8, name: "機械都市", mode: "solo", atk: 3.8, sky: ["#0a1a2a", "#14304a", "#2a4a5a"], stages: gen(["ufo", "invader", "rocket", "sat"], ["mother"], 5, 11, "solo") },
   { no: 9, name: "星の海", mode: "duo", atk: 4.2, sky: ["#05081a", "#101a40", "#1a2a5a"], stages: gen(["whale", "squid", "star", "dolphin"], ["sun", "moon"], 5, 8, "duo") },
   { no: 10, name: "じゃんけん神殿", mode: "trio", atk: 4.6, sky: ["#2a1a0a", "#5a3a1a", "#8a6a3a"], stages: gen(["tengu", "ninja", "dragon", "oni"], ["god", "lion"], 5, 9, "trio") },
+  ...(window.JQStoryExpansion?.worlds||[]),
 ];
+const ROUTES = window.JQDarkRoute.create(WORLDS,TPL);
 const MODE_LABEL = { solo: "", duo: "敵2体同時", trio: "三人じゃんけん" };
+const MODE_HELP={solo:"敵1体と1対1で勝負します。",duo:"敵2体が同時に登場。同じ手で敵それぞれと個別に勝敗を判定します。",trio:"自分と敵2体、3人の手をまとめて判定。3種類すべて出たら全員あいこです。"};
 const slotsOf = W => (W.mode === "solo" ? 1 : 2);
 const pStats = w => ({ max: 10 + 2 * (w - 1), atk: 1 + 0.25 * (w - 1) });
 
@@ -2297,13 +2331,16 @@ const store = {
   set(v) { try { playerStorage.setItem("jq-progress", JSON.stringify(v)); } catch {} },
 };
 const saved = store.get();
-let S = { screen: "home", charId: CHARS.some(c => c.id === saved.charId) ? saved.charId : 1, cleared: saved.cleared || [], unlockAll: !!saved.unlockAll, battle: null };
-const saveProgress = () => store.set({ cleared: S.cleared, unlockAll: S.unlockAll, charId: S.charId });
+let S = { screen: "home", charId: CHARS.some(c => c.id === saved.charId) ? saved.charId : 1, cleared: saved.cleared || [], unlockAll: !!saved.unlockAll, stageMode:ROUTES.mode(saved.stageMode), darkCleared:ROUTES.clean(saved.darkCleared), battle: null };
+const saveProgress = () => store.set({ cleared: S.cleared, darkCleared:S.darkCleared, stageMode:S.stageMode, unlockAll: S.unlockAll, charId: S.charId });
+const stageMode=()=>ROUTES.mode(S.stageMode);
+const stageCleared=()=>ROUTES.cleared(S);
+const routeWorld=(w,route=stageMode())=>ROUTES.world(w,route);
 
 const charOf = id => CHARS.find(c => c.id === id);
 const key = (w, i) => `${w}-${i + 1}`;
 // 試練の塔の戦闘は、背景・強さはそのワールド、戦い方（1体か2体か）は塔のルールで決める
-const worldOf = b => (b.quest ? Object.assign({}, WORLDS[b.w - 1], { mode:"solo" }) : b.tower ? Object.assign({}, WORLDS[b.w - 1], { mode: b.tower.mode }) : WORLDS[b.w - 1]);
+const worldOf = b => (b.quest ? Object.assign({}, WORLDS[b.w - 1], { mode:"solo" }) : b.tower ? Object.assign({}, WORLDS[b.w - 1], { mode: b.tower.mode }) : routeWorld(b.w,b.dark?"dark":"normal"));
 const isBossStage = (w, i) => WORLDS[w - 1].stages[i].some(([t]) => TPL[t].boss);
 const songFor = () => {
   if (S.online && S.screen === "battle") return "battle";
@@ -2556,7 +2593,7 @@ const MINOR_DEF = {
 };
 const OFFLINE_ONLY = new Set(["predict", "jam", "readResist", "enemyStreakCut"]);
 // ---- 逆位置（レン・ナギ・ガロウ・イワオ・カゲ・シズク・ホムラが装備すると逆位置になる）----
-const REV_CHARS = new Set([5, 6, 7, 8, 9, 10, 13, 15, 17]); // レン・ナギ・ガロウ・イワオ・カゲ・シズク・ホムラ・トキ・セツナは逆位置で装備
+const REV_CHARS = new Set([5, 6, 7, 8, 9, 10, 13, 15, 17, 19, 22]); // レン・ナギ・ガロウ・イワオ・カゲ・シズク・ホムラ・トキ・セツナは逆位置で装備
 const isRev = ch => REV_CHARS.has(ch);
 // 効果の文章（逆位置はここから自動で作る）
 const FT_UP = {
@@ -3524,10 +3561,10 @@ function grantRewards(b, won) {
   const M = b.M || {}, boss = isBossStage(b.w, b.i);
   let coins = b.coins || 0;
   if (won) coins += (30 + 15 * b.w) * (boss ? 2 : 1) * (1 + mz(M, "clearCoin") + (boss ? mz(M, "bossCoin") : 0));
-  coins = Math.round(coins * (1 + mz(M, "coin")));
+  coins = Math.round(coins * (1 + mz(M, "coin")) * (b.dark?1.5:1));
   CS.coins += coins;
   const got = [];
-  if (won) {
+  if (won&&!b.dark) {
     let n = boss ? 2 : 1; if (Math.random() < mz(M, "extraCard")) n++;
     for (let i = 0; i < n; i++) {
       const c = randCardId(), r = boss ? bossRar(b.w, mz(M, "rareRate")) : rollRar(dropW(b.w, mz(M, "rareRate"))), isNew = !CS.seen.includes(c);
@@ -3609,7 +3646,11 @@ function openChar(from) { charFrom = from; show("char"); }
 $("to-stage").onclick = () => { saveProgress(); show(charFrom === "stage" ? "stage" : "home"); };
 
 /* ---------- ステージ選択 ---------- */
+function setStageMode(route){resetArmed=false;$("reset-msg").textContent="";S.stageMode=ROUTES.mode(route);saveProgress();renderStages();if(S.screen==="home")renderHome();}
 function renderStages() {
+  document.body.classList.toggle("dark-route",stageMode()==="dark");
+  $("route-normal").setAttribute("aria-pressed",String(stageMode()==="normal"));$("route-dark").setAttribute("aria-pressed",String(stageMode()==="dark"));$("route-description").hidden=stageMode()!=="dark";
+  $("route-normal").onclick=()=>setStageMode("normal");$("route-dark").onclick=()=>setStageMode("dark");
   const c = charOf(S.charId);
   towerSub();
   $("who").innerHTML = `<span class="badge" style="color:${c.color}">${charFace(c.id)}</span>
@@ -3619,23 +3660,24 @@ function renderStages() {
   $("st-cards").textContent = `${CS.coins.toLocaleString()}コイン・装備 ${eq.length}/4枚${eq.length ? "（" + eq.map(x => CARD[x.c].name).join("・") + "）" : ""}`;
   const box = $("worlds"); box.innerHTML = "";
   let prevCleared = true;
-  for (const w of WORLDS) {
-    const sec = document.createElement("div"); sec.className = "world";
-    const got = w.stages.filter((_, i) => S.cleared.includes(key(w.no, i))).length;
+  for (const base of WORLDS) {
+    const w=routeWorld(base.no);
+    const sec = document.createElement("div"); sec.className = "world"+(stageMode()==="dark"?" dark-world":"");
+    const got = w.stages.filter((_, i) => stageCleared().includes(key(w.no, i))).length;
     const ps = pStats(w.no);
     const tag = MODE_LABEL[w.mode] ? `<span class="tag ${w.mode}">${MODE_LABEL[w.mode]}</span>` : "";
-    sec.innerHTML = `<div class="world-head"><h3>ワールド${w.no}　${w.name}${tag}</h3><span class="sub">自分 HP${S.charId === SEAL_CH ? half(ps.max * SEAL_RATE) : ps.max}・ATK${fmt(ps.atk * (S.charId === SEAL_CH ? SEAL_RATE : 1))}　${got}/5</span></div><div class="stages"></div>`;
+    sec.innerHTML = `<div class="world-head"><h3>ワールド${w.no}　${w.name}${tag}</h3><span class="sub">自分 HP${S.charId === SEAL_CH ? half(ps.max * SEAL_RATE) : ps.max}・ATK${fmt(ps.atk * (S.charId === SEAL_CH ? SEAL_RATE : 1))}　${got}/5</span></div>${MODE_LABEL[w.mode]?`<p class="world-mode-help">${MODE_HELP[w.mode]}</p>`:""}<div class="stages"></div>`;
     const grid = sec.querySelector(".stages");
     w.stages.forEach((list, i) => {
       const k = key(w.no, i), boss = isBossStage(w.no, i);
-      const cl = S.cleared.includes(k);
-      const open = prevCleared || S.unlockAll;
+      const cl = stageCleared().includes(k);
+      const open = ROUTES.unlocked(S,w.no,i);
       const ftk = (boss ? list.find(([t]) => TPL[t].boss) : list[0])[0];
       const b = document.createElement("button");
       b.className = "stg" + (boss ? " boss" : "") + (cl ? " clear" : "") + (prevCleared && !cl ? " next" : "");
       b.id = "stg-" + k;
       b.disabled = !open;
-      b.title = `${k}：敵${list.length}体`;
+      b.title = !open&&stageMode()==="dark"?`表の${w.no}-5のボス撃破で裏ワールド解放。各ワールドは1面から順に挑戦`:`${stageMode()==="dark"?"裏 ":""}${k}：敵${list.length}体`;
       b.innerHTML = `<span class="ic">${open ? enemyFace(ftk) : iconImg("lock")}</span><span class="no">${boss ? "BOSS" : k}</span><span class="cnt">×${list.length}</span>`;
       b.onclick = () => openStagePreview(w.no, i);
       grid.appendChild(b);
@@ -3646,8 +3688,8 @@ function renderStages() {
 }
 let resetArmed = false;
 $("reset-prog").onclick = () => {
-  if (!resetArmed) { resetArmed = true; $("reset-msg").textContent = "もう一度押すとリセット（全開放も解除）"; return; }
-  resetArmed = false; S.cleared = []; S.unlockAll = false; saveProgress(); $("reset-msg").textContent = "リセットしました"; renderStages();
+  if (!resetArmed) { resetArmed = true; $("reset-msg").textContent = "もう一度押すと現在のモードの進行をリセット（全開放も解除）"; return; }
+  resetArmed = false; if(stageMode()==="dark")S.darkCleared=[];else S.cleared=[]; S.unlockAll = false; saveProgress(); $("reset-msg").textContent = "リセットしました"; renderStages();
 };
 
 // 開発者コマンド：Ctrl+A（Mac は ⌘+A）で全ステージ開放
@@ -3689,9 +3731,9 @@ document.addEventListener("keydown", ev => {
 let PA = null; const EA = [null, null]; // 舞台上のキャラ（DOM）
 
 function mkEnemy(q) {
-  const t = TPL[q.tk];
+  const t = ROUTES.enemy(q.tk,S.battle?.dark?"dark":"normal");
   return { uid: Math.random().toString(36).slice(2, 9), tk: q.tk, name: t.name, color: t.color, boss: !!t.boss,
-    ai: t.ai, hint: t.hint, abil: t.abil || [],
+    ai: t.ai, hint: t.hint, abil: t.abil || [], dark:!!t.dark,
     hp: q.hp, max: q.hp, atk: q.atk, streak: 0, shield: false, lastE: null, lastRes: null, bonded: false };
 }
 function spawn(b) {
@@ -3706,26 +3748,33 @@ function spawn(b) {
 const alive = b => S.battle === b;
 
 // tw があれば試練の塔の1階ぶん（{ floor, rules, mode, list, k:敵の強さの倍率, hpr:始めの体力の割合, streak }）
-async function startBattle(w, i, tw) {
-  const W = WORLDS[w - 1];
+async function startBattle(w, i, tw, route=stageMode()) {
+  const dark=!tw&&ROUTES.mode(route)==="dark";
+  if(!tw&&w>=11&&!ROUTES.unlocked(S,w,i,route)){toast("前のステージをクリアすると解放されます。");return;}
+  if(dark&&!ROUTES.unlocked(S,w,i,"dark")){toast("表のワールドボスを倒すと裏ワールド解放。裏はワールド内で順に挑戦してください。");return;}
+  const W = routeWorld(w,dark?"dark":"normal");
   const list = tw ? tw.list : W.stages[i];
-  const ps = pStats(w), ek = tw ? tw.k : 1;
-  const cards = eqList(S.charId).map(x => ({ c: x.c, r: x.r, l: x.l, rev: isRev(S.charId) }));
-  const M = computeMods(cards, false, S.charId);
+  if(w>=11&&(!tw||tw.weekly))await window.JQStoryEnemyArt.readyFor(list.map(x=>x[0]));
+  const ps = tw?.baseStats || pStats(w), ek = tw ? tw.k : 1;
+  const cards = (tw?.weekly ? [] : eqList(S.charId)).map(x => ({ c: x.c, r: x.r, l: x.l, rev: isRev(S.charId) }));
+  const M = Object.assign(computeMods(cards, false, S.charId),tw?.mods||{});
   const sealK = S.charId === SEAL_CH ? sealRateOf(M) : 1;
   const maxHp = half(ps.max * sealK * (1 + mz(M, "maxHp")));
   const b = S.battle = {
-    w, i, turn: 1, over: false, busy: true, total: list.length, kills: 0, coins: 0, M, cards,
+    w, i, dark, charId:S.charId, turn: 1, over: false, busy: true, total: list.length, kills: 0, coins: 0, M, cards,
     queue: list.map(([tk, hits, atk]) => ({ tk, hp: half(hits * ps.atk * ek), atk: r2((atk ?? W.atk) * ek) })),
     slots: Array(tw ? (tw.mode === "solo" ? 1 : 2) : slotsOf(W)).fill(null),
     p: { hp: maxHp, max: maxHp, atk: ps.atk * sealK, streak: 0, inv: false, charge: false, guts: false, losses: 0,
       judged: false, firstHitUsed: false, afterDraw: false },
     lastP: null, rep: 0,
-    log: [tw?.quest ? `<span class="y">個別クエスト 第${window.JQQuestCore.of(tw.quest.id).number}話「${window.JQQuestCore.of(tw.quest.id).title}」</span>` : tw ? `<span class="y">試練の塔 ${tw.floor}階 開始！ ルール：${towerRuleText(tw.rules)}</span>` : `<span class="y">ステージ${key(w, i)} 開始！ 敵は${list.length}体</span>`].concat(cards.length ? [`<span class="p">装備：${cards.map(x => `${CARD[x.c].name}Lv${x.l}`).join("・")}</span>`] : []),
+    log: [tw?.quest ? `<span class="y">個別クエスト 第${window.JQQuestCore.of(tw.quest.id).number}話「${window.JQQuestCore.of(tw.quest.id).title}」</span>` : tw ? `<span class="y">試練の塔 ${tw.floor}階 開始！ ルール：${towerRuleText(tw.rules)}</span>` : `<span class="y">${dark?"裏ステージ":"ステージ"}${key(w, i)} 開始！ 敵は${list.length}体</span>`].concat(cards.length ? [`<span class="p">装備：${cards.map(x => `${CARD[x.c].name}Lv${x.l}`).join("・")}</span>`] : []),
   };
+  if(tw?.weekly)b.weekly={...tw.weekly};
   if (tw?.quest) b.quest = Object.assign({}, tw.quest, { list });
   else if (tw) b.tower = { floor: tw.floor, rules: tw.rules, mode: tw.mode, list };
+  if(b.weekly)b.log=[`<span class="y">${esc(b.weekly.label)} 開始！</span>`];
   arcInit(b.p, M, Math.random);
+  EXTRA.init(b.p,S.charId);
   if (tw) {
     // 塔：前の階の体力・連勝を引き継ぐ。「回復禁止」の階は回復の倍率を0にする
     b.p.hp = Math.min(maxHp, half(maxHp * Math.max(0.05, Math.min(1, +tw.hpr || 1))));
@@ -3733,16 +3782,17 @@ async function startBattle(w, i, tw) {
     if (tw.rules.includes("noheal")) b.p.noHeal = true;
   }
   clearStage();
-  const st = $("stage");
+  const st = $("stage");st.classList.toggle("dark-stage",!!b.dark);
   W.sky.forEach((c, n) => st.style.setProperty(`--sky${n + 1}`, c));
   applyStageBg(st, `bg/w${w}`);
   const spawned = spawn(b);
   sfx("start"); // 画面の切りかえ（スマホでは少し時間がかかる）より先に鳴らす
   show("battle");
   setHandsDisabled(true);
-  if (b.quest) showBanner(false, `第${window.JQQuestCore.of(b.quest.id).number}話`, window.JQQuestCore.of(b.quest.id).title);
+  if(b.weekly)showBanner(false,"WEEKLY",b.weekly.label);
+  else if (b.quest) showBanner(false, `第${window.JQQuestCore.of(b.quest.id).number}話`, window.JQQuestCore.of(b.quest.id).title);
   else if (tw) showBanner(false, `${tw.floor}F`, towerRuleText(tw.rules));
-  else showBanner(false, `STAGE ${key(w, i)}`, `敵 ×${list.length}${MODE_LABEL[W.mode] ? "（" + MODE_LABEL[W.mode] + "）" : ""}`);
+  else showBanner(false, `${dark?"裏 STAGE":"STAGE"} ${key(w, i)}`, `敵 ×${list.length}${MODE_LABEL[W.mode] ? "（" + MODE_LABEL[W.mode] + "）" : ""}`);
   await done(play_(PA._rig, [{ transform: "translateX(-160px)", opacity: 0 }, { transform: "none", opacity: 1 }], 450, "ease-out"));
   dust(feet(PA), 1);
   Q.entry($("stage"), S.charId);
@@ -3852,7 +3902,9 @@ function makeActor(kind, data, k) {
   const a = document.createElement("div");
   a.className = "actor " + (kind === "p" ? "p" : "e slot" + k);
   a.style.setProperty("--c", data.color);
-  const s = kind === "p" ? 1 : (k === 1 ? 0.86 : 1) * (data.boss ? 1.18 : 1);
+  const storyEnemy=kind==='e'&&/^s(?:1[1-9]|20)-[0-4]$/.test(data.tk||'');
+  const s = kind === "p" ? 1 : (k === 1 ? 0.86 : 1) * (data.boss ? (storyEnemy?1.35:1.18) : 1);
+  if(storyEnemy)a.classList.add('story-enemy');
   a.style.setProperty("--s", s); a._s = s; // 実際の拡大率は画面サイズでも変わるので、動きの計算には scaleOf() を使う
   // 味方（オンラインの相手もキャラ）は番号、敵は種類で、ドット絵を選ぶ
   const art = kind === "p" || data.face ? JQArt.actor("p", data.id) : JQArt.actor("e", data.tk);
@@ -3867,6 +3919,7 @@ function makeActor(kind, data, k) {
   </div>`;
   a._rig = a.querySelector(".rig"); a._bob = a.querySelector(".bob"); a._arm = a.querySelector(".arm.front");
   a._hand = a.querySelector(".hand"); a._bubble = a.querySelector(".bubble"); a._head = a.querySelector(".head");
+  if(data.dark)a.classList.add("dark-enemy");
   if (kind === "e") { a.dataset.uid = data.uid; a.style.visibility = "hidden"; }
   if (art.generated) a.classList.add("photo", "enemy-art");
   applyPhoto(a);
@@ -3927,7 +3980,9 @@ function ensureActors(b) {
       if (!b.busy) a.style.visibility = "visible";
     } else if (!e && a && !a._dying) { a.remove(); EA[k] = null; }
   }
+  window.JQBattleLayout.apply(st,PA,EA,b);
 }
+addEventListener('resize',()=>{if(S.screen==='battle'&&!S.online&&S.battle)ensureActors(S.battle);});
 
 function pump(a) {
   playFrames(a, "jump", { fps: 12, then: "idle" });
@@ -3994,7 +4049,9 @@ async function clash(Es) {
 
 /* ---------- 1ターン ---------- */
 async function play(h) {
-  const b = S.battle; if (!b || b.busy || b.over) return;
+  const b = S.battle; if (!b || b.busy || b.over || ![0,1,2].includes(h)) return;
+  if(b.league){await WEEKLY.pick(h);return;}
+  const blocked=window.JQStoryExpansion?.block(b,h);if(blocked){toast(blocked);return;}
   b.busy = true; setHandsDisabled(true); $("b-quit").disabled = true;
   ring(center($("h" + h)), "#ff9a4a", { r: 20, grow: 2.5, life: 18, w: 3 });
 
@@ -4024,8 +4081,10 @@ async function play(h) {
   if (!alive(b)) return;
 
   const p = b.p, lines = [];
+  const extraRound=EXTRA.begin(p,S.charId,b.turn),extraHands=[];b.extraWon=false;
   if (S.charId === TOKI_CH) { p.tk = (p.tk || 0) + 1; if (p.tk === tokiN(b.M)) { fx({ k: "fool", text: "刻の構え！" }); lines.push(`<span class="p">刻の構え：攻撃力+${Math.round(TOKI_ATK * tokiK(b.M) * 100)}%・受けるダメージ−${Math.round(TOKI_DEF * tokiK(b.M) * 100)}%</span>`); } }
   const live = b.slots.map((e, k) => (e && e.hp > 0 ? { e, k, eh: throws[k].h } : null)).filter(Boolean);
+  live.forEach(x=>extraHands.push({e:x.e,k:x.k,h:x.eh}));
   live.forEach(x => { x.e.lastE = x.eh; x.e.lastRes = outcome(h, x.eh); });
 
   if (worldOf(b).mode === "trio" && live.length === 2) {
@@ -4053,6 +4112,7 @@ async function play(h) {
   }
   if (!alive(b)) return;
 
+  for(const x of extraHands){const amount=EXTRA.trigger(p,extraRound,x.h,x.e.uid);if(amount>0&&x.e.hp>0){const dmg=r2(Math.min(x.e.hp,amount));x.e.hp=r2(Math.max(0,x.e.hp-dmg));fx({k:'hitE',amt:dmg},EA[x.k]);if(b.quest)b.quest.stats.trap=(b.quest.stats.trap||0)+1;lines.push('<span class="p">わな発動！ '+x.e.name+'に'+fmt(dmg)+'反撃</span>');}}
   // セツナ：一閃に失敗したあとは、勝てなかった敵が1体でもいたら倒れる（あいこでも）
   if (S.charId === SETSU_CH && p.doom && p.hp > 0 && live.some(x => !x.beat)) {
     fx({ k: "hurtP", amt: p.hp, label: "一閃の代償" }); p.hp = 0;
@@ -4098,6 +4158,10 @@ async function play(h) {
     if (amt > 0) { p.hp = r2(p.hp + amt); fx({ k: "heal", amt }); lines.unshift(`<span class="g">ターン終わりに${fmt(amt)}回復</span>`); }
   }
   { const evs = []; arcTurnEnd(p, b.M, Math.random, arcSay(evs)); for (const ev of evs) { fx(ev); renderBattle(); await wait(240); } }
+  const bill=EXTRA.end(p,extraRound,b.extraWon);
+  if(bill.paid){fx({k:'hurtP',amt:bill.paid,label:'後払い'});lines.push('<span class="r">後払いの精算：'+fmt(bill.paid)+'ダメージ</span>');}
+  if(bill.cancelled&&b.quest)b.quest.stats.debtCancel=(b.quest.stats.debtCancel||0)+1;
+  if(bill.cancelled)lines.push('<span class="p">勝って帳消し！ 後払い'+fmt(bill.cancelled)+'を取り消した</span>');
   pushLog(b, lines);
   renderBattle();
 
@@ -4198,8 +4262,12 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
     if (!p.firstHitUsed && mz(M, "firstHit") > 0) { m *= 1 - Math.min(0.9, mz(M, "firstHit")); p.firstHitUsed = true; }
     let dmg = r2(raw * m * (1 - def));
     if (kind === "lose" && dmg > 0 && Math.random() < mz(M, "luck")) { dmg = 0; push(post, k, { k: "lucky" }); lines.push(`<span class="p">幸運！ ダメージを受けなかった</span>`); }
+    const guardHit=EXTRA.incoming(p,dmg,b.turn,false);dmg=guardHit.dmg;
     const sh = arcShield(p, dmg);
     if (sh.abs > 0) { dmg = sh.dmg; push(post, k, { k: "block", text: `盾 −${fmt(sh.abs)}` }); lines.push(`<span class="p">盾が${fmt(sh.abs)}ダメージを受けとめた</span>`); }
+    const extraHit=EXTRA.incoming(p,dmg,b.turn,kind==='lose');dmg=extraHit.dmg;
+    if(guardHit.guarded){push(post,k,{k:'block',text:'盗んだ身構えで半減'});lines.push('<span class="p">盗んだ身構え：ダメージ半減</span>');}
+    if(extraHit.deferred)lines.push('<span class="p">後払い：'+fmt(extraHit.deferred)+'を次のターンの終わりへ持ち越し</span>');
     let nh = r2(p.hp - dmg);
     // ゴン：じゃんけんの負け以外のダメージでは体力1より下がらない（体力1以下なら受けない）
     if (c === 4 && kind !== "lose") { nh = gonFloor(4, p.hp, dmg); dmg = r2(p.hp - nh); }
@@ -4211,7 +4279,8 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
     // 世界（逆）：体力1で耐え、盾を得る
     if (nh <= 0 && mz(M, "judgeOn") && !p.judged) { p.judged = true; nh = 1; p.hp = 1; addShd(p, M, p.max * mz(M, "worldShield")); judged = true; }
     p.hp = r2(Math.max(0, nh));
-    if (has(e, "drain") && dmg > 0) { const amt = r2(Math.min(e.max - e.hp, dmg / 2)); if (amt > 0) { e.hp = r2(e.hp + amt); push(post, k, { k: "eheal", amt, text: "吸血" }); } }
+    // 倒れた敵（とどめの瞬間のトゲなど）は吸血で生き返らない
+    if (has(e, "drain") && dmg > 0 && e.hp > 0) { const amt = r2(Math.min(e.max - e.hp, dmg / 2)); if (amt > 0) { e.hp = r2(e.hp + amt); push(post, k, { k: "eheal", amt, text: "吸血" }); } }
     // カゲの返しの刃：受けたダメージではなく、強化なしの基礎攻撃力の35%
     if (c === 9 && dmg > 0 && e.hp > 0) { const cd = r2(p.atk * KAGE_RATE); e.hp = r2(Math.max(0, e.hp - cd)); push(post, k, { k: "counter", amt: cd }); lines.push(`<span class="p">返しの刃：${e.name}に${fmt(cd)}反撃</span>`); }
     if (mz(M, "reflect") > 0 && dmg > 0 && e.hp > 0) { const rd = r2(dmg * mz(M, "reflect")); e.hp = r2(Math.max(0, e.hp - rd)); push(post, k, { k: "counter", amt: rd }); lines.push(`<span class="p">カードの反射：${e.name}に${fmt(rd)}返した</span>`); }
@@ -4233,6 +4302,9 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
     e.hp = r2(Math.max(0, e.hp - cd)); push(post, k, { k: "counter", amt: cd }); lines.push(`<span class="p">返しの刃の余韻：${e.name}に${fmt(cd)}</span>`);
   }
   if (res === "win") {
+    b.extraWon=true;
+    if(S.charId===22&&h===p.extra?.luck?.hit&&b.quest)b.quest.stats.luckHit=(b.quest.stats.luckHit||0)+1;
+    if(h===C_)for(const {e,k} of group){const loot=EXTRA.steal(p,e);if(loot.streak||loot.guard||loot.shield){if(b.quest)b.quest.stats.steal=(b.quest.stats.steal||0)+1;push(post,k,{k:'fool',text:'その勢い、いただき！'});lines.push('<span class="p">盗む：連勝'+loot.streak+(loot.guard?'・身構え':'')+(loot.shield?'・盾'+fmt(loot.shield):'')+'を奪った</span>');}}
     p.streak++;
     const N = p.streak - 1, mult = 1 + N * pRate();
     const charged = p.charge; if (charged) p.charge = false;
@@ -4248,9 +4320,11 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
         + (N >= 2 ? mz(M, "critAtk") : 0) + (!e.hitOnce ? mz(M, "firstWin") : 0) + (p.streak >= 2 ? mz(M, "worldDmg") : 0)
         + (p.revenge ? mz(M, "revenge") : 0) + aw.add;
       let dmg = pAtk(p) * mult * (charged ? 3 + mz(M, "charBoost") : 1) * bonus + mz(M, "towerAtk") * p.atk + aw.flat, cut = false;
+      const luck=EXTRA.multiplier(p,h);dmg*=luck;
       e.hitOnce = true;
       let nt2 = N > 0 ? `（${p.streak}連勝 ×${fmt(mult)}）` : "";
       if (bonus > 1.001) nt2 += `（カード ×${fmt(bonus)}）`;
+      if(luck!==1)nt2+=`（ギャンブルハンド ×${luck}）`;
       if (charged) nt2 += `（チャージ ×${fmt(3 + mz(M, "charBoost"))}）`;
       if (furyBonus(p) > 0) nt2 += `（${furyName()} +${Math.round(furyBonus(p) * 100)}%）`;
       e.streak = 0;
@@ -4269,6 +4343,7 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
         // 敵の身構え（次の被ダメ半減）。アルカナの盾崩し・通りぬけは効かない
         dmg *= 0.5; e.shield = false; cut = true; nt2 += "（身構えで半減）";
       }
+      const oath=window.JQStoryExpansion?.rules(e,b.turn||1);if(oath?.need!==null&&oath?.need!==undefined&&oath.need!==h){dmg*=.5;nt2+='（'+HN[oath.need]+'以外で半減）';}
       dmg = r2(dmg); e.hp = r2(Math.max(0, e.hp - dmg));
       push(imp, k, { k: "hitE", amt: dmg, crit: charged || foolWin || N >= 2, cut });
       lines.push(`<span class="g">${T0}${nt}${HN[h]}で勝ち！ ${e.name}に${fmt(dmg)}ダメージ${nt2}</span>`);
@@ -4299,6 +4374,7 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
   } else if (res === "draw") {
     lines.push(`<span class="y">${T0}${nt}あいこ（${HN[h]}）</span>`);
     p.afterDraw = true;
+    for(const {e} of group)if(e.abil.includes('needDraw')){e.oathDraw=((e.oathDraw||0)+1)%3;lines.push('<span class="y">'+e.name+'の紋章が'+HN[e.oathDraw]+'に変わった</span>');}
     if (c === 6) { p.streak++; after.push({ k: "streak", n: p.streak, calm: true }); lines.push(`<span class="p">凪の構え：あいこで${p.streak}連勝</span>`); }
     if (c === MITSU_CH && h === P_ && p.hp > 0) { const amt = healP(mitsuHeal(M)); if (amt > 0) lines.push(`<span class="p">三つの型（パー）：${fmt(amt)}回復</span>`); }
     if (p.charge) {
@@ -4345,6 +4421,9 @@ function resolveGroup(b, h, res, group, lines, T0, note) {
     const blocked = p.inv; if (blocked) { p.inv = false; if (p.ms && cbGuardOf(M) > 0) p.ms.cbGuard = cbGuardOf(M); } // 教皇（正）：テツは無敵が切れたあと、次の被ダメ減
     for (const { e, k } of group) {
       e.streak++;
+      if(window.JQStoryExpansion?.rules(e,b.turn||1).seal){window.JQStoryExpansion.seal(b,h);lines.push('<span class="r">'+HN[h]+'は次の2ターン使用不可</span>');}
+      EXTRA.arm(p,h,res,e.uid,b.turn);
+      if(S.charId===21&&h===P_)lines.push(`<span class="p">${e.name}のチョキを待つわなを置いた</span>`);
       if (p.hp <= 0) continue;
       const N = e.streak - 1, mult = 1 + N * eRate(e);
       const steady = c === STEADY_CH && h === G_; // マサ：グーの負けは敵の強化（連勝・激昂・絆）を受けない
@@ -4524,7 +4603,9 @@ async function koPlayer(b) {
 
 function setCall(t, cls) { const el = $("callout"); el.textContent = t; el.className = "callout " + cls; }
 function popCall() { play_($("callout"), [{ transform: "translateX(-50%) scale(.3)", opacity: 0 }, { transform: "translateX(-50%) scale(1.25)", opacity: 1, offset: .6 }, { transform: "translateX(-50%)" }], 300, "ease-out"); }
-function setHandsDisabled(v) { for (let i = 0; i < 3; i++) $("h" + i).disabled = v; }
+function setHandsDisabled(v){
+ const b=S.screen==='battle'&&!S.online?S.battle:null;for(let i=0;i<3;i++){const el=$("h"+i),why=window.JQStoryExpansion?.block(b,i)||'';el.disabled=v||!!why;el.title=why;el.classList.toggle('hand-blocked',!!why);let badge=el.querySelector('.hand-rule');if(!badge){badge=document.createElement('span');badge.className='hand-rule';el.appendChild(badge);}badge.textContent=why;badge.hidden=!why;}
+}
 
 function hpBar(bar, trail, hp, max, shd = 0) {
   const pct = Math.max(0, hp / max * 100) + "%";
@@ -4549,6 +4630,7 @@ function setHTML(el, html) { if (el.dataset.h !== html) { el.innerHTML = html; e
 function renderBattle() {
   $("stampbar").hidden = true; // スタンプはオンライン対戦だけ
   const b = S.battle; if (!b) return;
+  if(b.league){renderLeagueBattle();return;}
   const c = charOf(S.charId), p = b.p, W = worldOf(b), nslot = slotsOf(W);
 
   // 残り敵のドット
@@ -4560,13 +4642,14 @@ function renderBattle() {
   }).join("");
   const mode = MODE_LABEL[W.mode] ? `<span class="mode">${MODE_LABEL[W.mode]}</span>` : "";
   const qc = b.quest && window.JQQuestCore.of(b.quest.id);
-  const head = qc ? `<span>${charOf(b.quest.charId).name} 第${qc.number}話 ${esc(qc.title)}</span><span class="q-battle-goal">${window.JQQuestCore.achieved(qc,b.quest.stats)?"★ 達成":"☆ 任意のお題"}：${esc(window.JQQuestCore.goalText(qc))}</span>` : b.tower ? `<span>塔 ${b.tower.floor}階${b.tower.floor % 5 === 0 ? " BOSS" : ""}</span><span class="mode tw-rule">${esc(towerRuleText(b.tower.rules))}</span>`
-    : `<span>${key(b.w, b.i)}${isBossStage(b.w, b.i) ? " BOSS" : ""}</span>${mode}`;
+  const head = b.weekly ? `<span>${esc(b.weekly.label)}</span>` : qc ? `<span>${charOf(b.quest.charId).name} 第${qc.number}話 ${esc(qc.title)}</span><span class="q-battle-goal">${window.JQQuestCore.achieved(qc,b.quest.stats)?"★ 達成":"☆ 任意のお題"}：${esc(window.JQQuestCore.goalText(qc))}</span>` : b.tower ? `<span>塔 ${b.tower.floor}階${b.tower.floor % 5 === 0 ? " BOSS" : ""}</span><span class="mode tw-rule">${esc(towerRuleText(b.tower.rules))}</span>`
+    : `<span>${b.dark?'<b class="route-badge">裏</b>':''}${key(b.w, b.i)}${isBossStage(b.w, b.i) ? " BOSS" : ""}</span>${mode}`;
   setHTML($("b-stage"), `${head}<span class="dots" title="倒した数 ${b.kills}/${b.total}">${dots}</span><span class="t">ターン${b.turn}</span>`);
 
   // 敵パネル
   const box = $("epanels");
   box.classList.toggle("two", nslot > 1);
+  box.classList.toggle("story-panels",b.w>=11&&!b.quest&&!b.tower);
   const chance = readChance(b);
   for (let k = 0; k < nslot; k++) {
     let el = box.children[k];
@@ -4575,11 +4658,12 @@ function renderBattle() {
     if (!e) { el.className = "panel gone"; el.dataset.uid = ""; setHTML(el, `<div class="trait">${b.queue.length ? "次の敵を待っている…" : "—"}</div>`); continue; }
     if (el.dataset.uid !== e.uid) {
       el.dataset.uid = e.uid; el.dataset.h = "";
-      const abil = e.abil.map(abilText).join(" ／ ");
+      const abil = e.abil.filter(a=>!/^s\d+-/.test(e.tk)||a==='qcharge').map(abilText).join(" ／ ");
       el.innerHTML = `<div class="ptop"><span class="nm"><span class="ic">${enemyFace(e.tk)}</span><span>${e.name}</span></span><span class="hpnum"></span></div>
         <div class="hp"><b></b><i></i></div><div class="chips"></div>
-        <div class="trait">クセ：${e.hint}${abil ? "<br>" + abil : ""}</div>`;
+        <div class="trait">クセ：${e.hint}${abil ? "<br>" + abil : ""}</div><div class="oath-trait"></div>`;
     }
+    setHTML(el.querySelector(".oath-trait"),esc(window.JQStoryExpansion?.info(e,b.turn)||""));
     el.className = "panel" + (e.boss ? " boss" : "");
     el.querySelector(".hpnum").textContent = `HP ${fmt(e.hp)}/${e.max}　ATK ${fmt(enemyAtk(e))}`;
     hpBar(el.querySelector(".hp i"), el.querySelector(".hp b"), e.hp, e.max);
@@ -4612,6 +4696,7 @@ function renderBattle() {
   if (c.id === SETSU_CH) pc += setsuChip(p);
   if (c.id === KAEDE_CH) pc += kaedeChip(p.mode);
   if (p.judged === false && mz(b.M, "judgeOn")) pc += chip("世界（残1）", "c-guts");
+  pc += EXTRA.status(p).map(text=>chip(text,"c-charge")).join("");
   pc += arcChips(p, b.M);
   pc += cardChips(b.cards || [], isRev(S.charId));
   setHTML($("p-chips"), pc); paintAll($("p-chips"));
@@ -4650,6 +4735,7 @@ function renderBattle() {
 
 function finish(won) {
   const b = S.battle;
+  if (b.weekly) { WEEKLY.finish(b, won); return; }
   if (b.quest) { Q.finish(b, won); return; }
   if (b.tower) { towerFinish(b, won); return; }
   const k = key(b.w, b.i);
@@ -4657,13 +4743,16 @@ function finish(won) {
   const btns = [];
   b.over = true;
   if (won) {
-    if (!S.cleared.includes(k)) { S.cleared.push(k); saveProgress(); }
+    const route=b.dark?"dark":"normal",hadTitle=ROUTES.all(S,route);
+    if (ROUTES.complete(S,b.w,b.i,route)) saveProgress();
+    const earnedTitle=!hadTitle&&ROUTES.all(S,route)?ROUTES.titleNames[route]:"";
     const boss = isBossStage(b.w, b.i);
     $("r-modal").className = "modal";
     $("r-eye").textContent = boss ? "BOSS DEFEATED" : "STAGE CLEAR";
-    $("r-title").textContent = `${k} クリア！`;
-    $("r-text").textContent = !hasNext ? "全ワールド制覇！ 別のキャラでも挑戦してみよう。" : `${b.total}体撃破・残り体力 ${fmt(b.p.hp)}・${b.turn - 1}ターン`;
-    if (hasNext) btns.push(["次のステージへ", "primary", () => { const nw = b.i < 4 ? b.w : b.w + 1, ni = b.i < 4 ? b.i + 1 : 0; startBattle(nw, ni); }]);
+    $("r-title").textContent = `${b.dark?"裏 ":""}${k} クリア！`;
+    $("r-text").textContent = !hasNext ? (b.dark?`裏世界制覇！ 全${ROUTES.keys.length}ステージを踏破した！`:"全ワールド制覇！ 別のキャラでも挑戦してみよう。") : `${b.total}体撃破・残り体力 ${fmt(b.p.hp)}・${b.turn - 1}ターン`;
+    if(earnedTitle)$("r-text").textContent+=` 称号「${earnedTitle}」を獲得！ プロフィールから設定できます。`;
+    if (hasNext) btns.push(["次のステージへ", "primary", () => { const nw = b.i < 4 ? b.w : b.w + 1, ni = b.i < 4 ? b.i + 1 : 0; startBattle(nw, ni,null,b.dark?"dark":"normal"); }]);
     bgmStop(); sfx("win"); confetti();
     if (PA) play_(PA._rig, [{ transform: "none" }, { transform: "translateY(-40px)" }, { transform: "none" }, { transform: "translateY(-24px)" }, { transform: "none" }], 900, "ease-out");
     if (PA) play_(PA._arm, [{ transform: "rotate(62deg)" }, { transform: "rotate(-90deg)" }], 200, "ease-out", "forwards");
@@ -4674,7 +4763,7 @@ function finish(won) {
     $("r-eye").textContent = "GAME OVER";
     $("r-title").textContent = "やられた…";
     $("r-text").textContent = `${b.kills}/${b.total}体まで撃破。` + (left ? `${left.name}のクセは「${left.hint}」。` : "") + "同じ手の出しすぎにも注意。";
-    btns.push(["もう一度", "primary", () => startBattle(b.w, b.i)]);
+    btns.push(["もう一度", "primary", () => startBattle(b.w, b.i,null,b.dark?"dark":"normal")]);
     sfx("lose");
   }
   showReward(grantRewards(b, won));
@@ -4732,7 +4821,7 @@ function fireAdapter(db, uid) {
     },
   };
 }
-const PV = 1, PVP = { hp: 7.5, atk: 1.5 }, PICK_SEC = 20; // オンラインは短期決戦（体力はステージの半分）
+const PV = 2, PVP = { hp: 7.5, atk: 1.5 }, PICK_SEC = 20; // オンラインは短期決戦（体力はステージの半分）
 const PVP_COINS = { win: 150, draw: 80, lose: 50 };
 const NET = { room: undefined, named: null, lobby: null, mode: null, unsubs: [], pairing: false, waitTimer: 0 };
 let ON = null, onTick = 0;
@@ -4886,6 +4975,7 @@ function mkFighter(ch, cards, oppCh) {
     judged: false, firstHitUsed: false, afterDraw: false };
   // 大アルカナの初期状態（悪魔の最初の宣言も、両方の画面で同じになる乱数で決める）
   arcInit(f, M, seededRng(`${ON ? ON.g : 0}|${ch}|${oppCh}|${JSON.stringify(cards)}`));
+  EXTRA.init(f,ch,seededRng([ON?.g||0,...[ON?.me||'',ON?.opp||''].sort(),ch,JSON.stringify(cards)].join('|')));
   return f;
 }
 // 両者の手の「塩」から作る共通の乱数（愚者・運命の輪などが両画面で同じ結果になる）
@@ -4961,6 +5051,7 @@ function retractStamp(el) {
 const retractAllStamps = () => document.querySelectorAll(".stampbubble").forEach(retractStamp);
 // キャラごとのスタンプの言い方（{h} は出す手の名前）
 const STAMP_LINES = {
+  ...EXTRA.stamps,
   1: { hello: "よろしく頼む", thanks: "ありがとうございました。いい勝負だった", next: "次は{h}だ" },
   2: { hello: "よろしくな！", thanks: "ありがとな！楽しかったぜ", next: "次は{h}でいくぜ！" },
   3: { hello: "よろしくお願いします", thanks: "ありがとうございました。おつかれさま", next: "次は{h}を出しますね" },
@@ -5101,7 +5192,8 @@ const fAtkOf = f => f.atk * (1 + fFury(f)) * (fToki(f) ? 1 + TOKI_ATK * tokiK(f.
 const fDefOf = f => { const cb = fCB(f) * echoMul(f, f.M); return f.ch === 8 ? Math.min(0.85, 0.7 * cb, ((f.ab === 8 ? 0.2 : 0) + 0.1 * f.streak) * cb) : fToki(f) ? TOKI_DEF * tokiK(f.M) : f.ch === KAEDE_CH && f.mode === "def" ? KAEDE_DEF : 0; };
 function pvpResolve(F, hA, hB, mySide, rng) {
   const res = outcome(hA, hB), H = { A: hA, B: hB };
-  const out = { res, pre: [], imp: [], after: [], lines: [] };
+  const out = { res, pre: [], imp: [], after: [], lines: [], extraPaid:{} };
+  const extraTurn=ON?.r||1,extraStart={A:EXTRA.begin(F.A,F.A.ch,extraTurn,rng),B:EXTRA.begin(F.B,F.B.ch,extraTurn,rng)};
   const who = s => (s === mySide ? "あなた" : "相手");
   const add = (list, side, ev, front) => (front ? list.unshift({ side, ev }) : list.push({ side, ev }));
   const healS = (s, pct, list = out.after) => {
@@ -5123,13 +5215,19 @@ function pvpResolve(F, hA, hB, mySide, rng) {
     if (!f.firstHitUsed && mz(M, "firstHit") > 0) { m *= 1 - Math.min(0.9, mz(M, "firstHit")); f.firstHitUsed = true; }
     let dmg = r2(raw * m);
     if (kind === "lose" && dmg > 0 && rng() < mz(M, "luck")) { dmg = 0; add(out.after, s, { k: "lucky" }); out.lines.push(`<span class="p">${who(s)}は幸運でダメージ0！</span>`); }
+    const guardHit=EXTRA.incoming(f,dmg,extraTurn,false);dmg=guardHit.dmg;
+    if(guardHit.guarded){add(out.after,s,{k:"block",text:"盗んだ身構えで半減"});out.lines.push(`<span class="p">${who(s)}の盗んだ身構え：半減</span>`);}
     const sh = arcShield(f, dmg, shMul, ign);
     if (sh.abs > 0) { dmg = sh.dmg; add(out.after, s, { k: "block", text: `盾 −${fmt(sh.abs)}` }); out.lines.push(`<span class="p">${who(s)}の盾が${fmt(sh.abs)}ダメージを受けとめた</span>`); }
-    return { dmg, soft: m < 1 || sh.abs > 0 };
+    return { dmg, soft: m < 1 || sh.abs > 0 || guardHit.guarded };
   };
   // isLoss=false はじゃんけんの負け以外（チャージ解放・あいこの一撃など）。ゴンはそれでは体力1より下がらない。実際に減った量を返す
   const finishHit = (s, dmg, canGuts, isLoss = true) => {
     const f = F[s], before = f.hp;
+    const piercing=F[oth(s)].ch===PIERCE_CH&&H[oth(s)]===C_&&isLoss;
+    const hit=EXTRA.incoming(f,dmg,extraTurn,isLoss,piercing);dmg=hit.dmg;
+    if(hit.guarded){add(out.after,s,{k:'block',text:'盗んだ身構えで半減'});out.lines.push('<span class="p">'+who(s)+'の盗んだ身構え：半減</span>');}
+    if(hit.deferred)out.lines.push('<span class="p">'+who(s)+'の後払い：'+fmt(hit.deferred)+'を持ち越した</span>');
     let nh = isLoss ? r2(f.hp - dmg) : gonFloor(f.ab, f.hp, dmg);
     if (nh <= 0 && canGuts && f.ch === 4 && !f.guts) { f.guts = true; nh = r2(Math.min(f.max, Math.min(f.hp, 1) + f.max * GON_HEAL * (1 + mz(f.M, "heal")))); add(out.after, s, { k: "guts" }, true); out.lines.push(`<span class="p">${who(s)}は不屈で踏みとどまり、HP${fmt(nh)}まで回復！</span>`); }
     if (nh <= 0 && mz(f.M, "judgeOn") && !f.judged) { f.judged = true; nh = 1; f.hp = 1; addShd(f, f.M, f.max * mz(f.M, "worldShield")); add(out.after, s, { k: "judge" }, true); out.lines.push(`<span class="p">${who(s)}は世界の力でHP1で耐え、盾を得た！</span>`); }
@@ -5139,6 +5237,8 @@ function pvpResolve(F, hA, hB, mySide, rng) {
   // じゃんけんの負け以外で受けるダメージ（反撃・反射）。ゴンは体力1より下がらず、受けなかったら「不屈の体」
   const minorHit = (s, dmg) => {
     const f = F[s], before = f.hp;
+    const defended=EXTRA.incoming(f,dmg,extraTurn,false);dmg=defended.dmg;
+    if(defended.guarded)add(out.after,s,{k:'block',text:'盗んだ身構えで半減'});
     f.hp = gonFloor(f.ab, f.hp, dmg);
     const real = r2(before - f.hp);
     if (f.ab === 4 && real < dmg) add(out.after, s, { k: "block", text: "不屈の体" });
@@ -5201,13 +5301,16 @@ function pvpResolve(F, hA, hB, mySide, rng) {
     const W = res === "win" ? "A" : "B", L = oth(W), fw = F[W], fl = F[L], hw = H[W], hl = H[L];
     const def = fDefOf(fl), M = fw.M;
     const flStreak0 = fl.streak; RX[L].lostStreak = fl.streak; RX[W].oppShield = !!(fl.ms && fl.ms.shd > 0);
+    if(hw===C_){const loot=EXTRA.steal(fw,fl);if(loot.streak||loot.guard||loot.shield){add(out.after,W,{k:'fool',text:'連勝・守りを奪った'});out.lines.push('<span class="p">'+who(W)+'の盗む：連勝'+loot.streak+(loot.guard?'・身構え':'')+(loot.shield?'・盾'+fmt(loot.shield):'')+'を奪った</span>');}}
+    EXTRA.arm(fl,hl,'lose',W,extraTurn);
+    if(fl.ch===21&&hl===P_)out.lines.push('<span class="p">'+who(L)+'はチョキを待つわなを置いた</span>');
     fw.streak++;
     // 運命の輪（逆）：連勝中に負けても、確率で連勝数が残る
     if (fl.streak > 0 && rng() < mz(fl.M, "streakKeep")) { RX[L].lostStreak = 0; add(out.after, L, { k: "fool", text: `運命の輪：${fl.streak}連勝を維持` }); out.lines.push(`<span class="p">${who(L)}の運命の輪：${fl.streak}連勝がそのまま残った</span>`); }
     else fl.streak = 0;
     if (fl.ch === 7) { fl.losses++; if (fl.losses <= 5) add(out.after, L, { k: "fury", v: Math.min(fCB(fl), 0.2 * fCB(fl) * fl.losses) }); }
     if (fl.charge) { fl.charge = false; add(out.after, L, { k: "fizzle" }); }
-    const N = fw.streak - 1, mult = 1 + N * ((fw.ab === 5 ? 0.5 * fCB(fw) * echoMul(fw, M) : 0.1) + mz(M, "streakAdd"));
+    const N = fw.ch===0?0:fw.streak - 1, mult = 1 + N * ((fw.ab === 5 ? 0.5 * fCB(fw) * echoMul(fw, M) : 0.1) + mz(M, "streakAdd"));
     const bonus = 1 + mz(M, "winMul") + mz(M, "hand" + "GCP"[hw]) + (fw.afterDraw ? mz(M, "afterDrawWin") : 0) + (N >= 2 ? mz(M, "critAtk") : 0) + (fw.streak >= 2 ? mz(M, "worldDmg") : 0)
       + (fw.revenge ? mz(M, "revenge") : 0);
     fw.revenge = false; fl.revenge = true;
@@ -5217,6 +5320,7 @@ function pvpResolve(F, hA, hB, mySide, rng) {
     // マサ：グーで負けたときは、相手の攻撃力アップ（連勝・チャージ・カード・逆境など）を受けず基礎攻撃力だけ
     const steady = fl.ch === STEADY_CH && hl === G_;
     let raw = steady ? fw.atk * (1 - cbGuardOf(fl.M)) : fAtkOf(fw) * mult * (charged ? 3 + mz(M, "charBoost") : 1) * (bonus + aw.add) + mz(M, "towerAtk") * fw.atk + aw.flat;
+    if(!steady)raw*=EXTRA.multiplier(fw,hw);
     // ウガチ：チョキで勝つと、守り（無敵・岩の守り・カードの軽減）も反射（返しの刃・カードの反射）も無視
     const pierce = fw.ch === PIERCE_CH && hw === C_;
     // 教皇（正）：ウガチのチョキ勝ち、ツツミがグーに固めた相手へのパー勝ちは、ダメージアップ
@@ -5238,9 +5342,9 @@ function pvpResolve(F, hA, hB, mySide, rng) {
     } else {
       // ウガチのチョキ勝ちは、軽減・アルカナの盾もまとめて無視（hurt を通さない）
       const shieldPierced = pierce && fl.ms && fl.ms.shd > 0;
-      const { dmg, soft } = pierce ? { dmg: r2(raw), soft: false } : hurt(L, raw * (1 - def), "lose", breakS ? 1 + shHit : 1, steady ? 0 : aw.ign);
+      let { dmg, soft } = pierce ? { dmg: r2(raw), soft: false } : hurt(L, raw * (1 - def), "lose", breakS ? 1 + shHit : 1, steady ? 0 : aw.ign);
+      const actualHit=finishHit(L, dmg, hl === G_);if(fl.ch>=19)dmg=actualHit;
       RX[L].dmg = dmg;
-      finishHit(L, dmg, hl === G_);
       add(out.imp, L, { k: "hurtP", amt: dmg, crit: charged || foolWin || N >= 2 || pierce, def: !pierce && (def > 0 || soft) }, true);
       out.lines.push(`<span class="${W === mySide ? "g" : "r"}">ラウンド${ON.r} ${who(W)}の${HN[hw]}が勝ち！ ${who(L)}に${fmt(dmg)}ダメージ${tag}${shieldPierced ? "（盾を貫通）" : ""}</span>`);
       if (!pierce && fl.ch === 9 && dmg > 0) { const cd = minorHit(W, r2(fl.atk * KAGE_RATE)); add(out.after, L, { k: "counter", amt: cd }); out.lines.push(`<span class="p">${who(L)}の返しの刃：${fmt(cd)}反撃</span>`); }
@@ -5262,6 +5366,7 @@ function pvpResolve(F, hA, hB, mySide, rng) {
     if (hp > 0) healS(W, hp);
     fw.afterDraw = false; fl.afterDraw = false;
   }
+  for(const s of ['A','B']){const other=oth(s),amount=EXTRA.trigger(F[s],extraStart[s],H[other],other);if(amount>0&&F[other].hp>0){const dmg=minorHit(other,amount);add(out.after,s,{k:'counter',amt:dmg});out.lines.push('<span class="p">'+who(s)+'のわな発動！ '+fmt(dmg)+'反撃</span>');}}
   // 大アルカナ：結果でたまる数を動かす
   const R = { A: res === "win" ? "win" : res === "lose" ? "lose" : "draw" };
   R.B = { win: "lose", lose: "win", draw: "draw" }[R.A];
@@ -5287,6 +5392,7 @@ function pvpResolve(F, hA, hB, mySide, rng) {
     f.ichi = true;
     if (R[s] !== "win" && !killed.has(s)) { f.hp = 1; f.doom = true; add(out.after, s, { k: "fool", text: "一閃失敗…HP1" }); out.lines.push(`<span class="r">${who(s)}の一閃失敗…HPが1になった。ここからは勝ち続けないと倒れる</span>`); }
   }
+  for(const s of ['A','B']){const bill=EXTRA.end(F[s],extraStart[s],R[s]==='win',rng);out.extraPaid[s]=bill.paid;if(bill.paid){add(out.after,s,{k:'hurtP',amt:bill.paid,label:'後払い'});out.lines.push('<span class="r">'+who(s)+'の後払い：'+fmt(bill.paid)+'ダメージ</span>');}if(bill.cancelled)out.lines.push('<span class="p">'+who(s)+'は勝って後払い'+fmt(bill.cancelled)+'を帳消し！</span>');}
   return out;
 }
 
@@ -5410,6 +5516,7 @@ function fighterChips(f) {
   if (f.ch === SETSU_CH) s += setsuChip(f);
   if (f.ch === KAEDE_CH) s += kaedeChip(f.mode);
   if (mz(f.M, "judgeOn") && !f.judged) s += chip("世界（残1）", "c-guts");
+  s += EXTRA.status(f).map(text=>chip(text,"c-charge")).join("");
   s += arcChips(f, f.M);
   return s + cardChips((f.cards || []).map(([c, r, l]) => ({ c, r, l })), isRev(f.ch));
 }
@@ -5473,6 +5580,7 @@ function renderOnline() {
 document.querySelectorAll(".hbtn").forEach(btn => btn.onclick = () => (S.online ? onlinePick : play)(+btn.dataset.h));
 $("b-quit").onclick = () => {
   if (S.online) { leaveAll(); $("result").hidden = true; clearStage(); show("online"); return; }
+  if(S.battle?.weekly){WEEKLY.quit();return;}
   if (S.battle?.quest) { const ch=S.battle.quest.charId; S.battle=null; clearStage(); show("home"); Q.open(ch); saveResume(); return; }
   const wasTower = !!(S.battle && S.battle.tower);
   S.battle = null; clearStage(); show(wasTower ? towerFrom : "stage");
@@ -5537,23 +5645,28 @@ function openBattleInfo() {
   if (MODE_LABEL[W.mode]) h += `<p class="sub">このワールドは「${MODE_LABEL[W.mode]}」。</p>`;
   openInfo("能力", h);
 }
-$("b-info").onclick = openBattleInfo;
+$("b-info").onclick = ()=>{if(S.battle?.league){const r=WEEKLY.run(),F=r?.duel?.F;if(F)openInfo('能力',charInfoHTML(F.A.ch,'',[])+'<hr>'+charInfoHTML(F.B.ch,'',[]));return;}openBattleInfo();};
 // ステージ選択：出撃前に敵の並びとボスの特性を見る
 function openStagePreview(w, i) {
-  const W = WORLDS[w - 1], list = W.stages[i], ps = pStats(w), boss = isBossStage(w, i);
-  let h = `<p class="sub">敵は${list.length}体。1体倒すと次の敵があらわれ、こちらは最大体力の半分を回復する。${MODE_LABEL[W.mode] ? `このワールドは「${MODE_LABEL[W.mode]}」。` : ""}自分は HP${S.charId === SEAL_CH ? half(ps.max * SEAL_RATE) : ps.max}・ATK${fmt(ps.atk * (S.charId === SEAL_CH ? SEAL_RATE : 1))}（カード補正の前）。</p>`;
+  const route=stageMode();
+  if(!ROUTES.unlocked(S,w,i,route)){openInfo("裏ステージは未解放",`<p class="route-unlock-note">表の${w}-5のボスを倒すと裏ワールド解放。裏はワールド内で順に挑戦できます。</p>`,[["閉じる","primary",closeInfo]]);return;}
+  const W = routeWorld(w,route), list = W.stages[i], ps = pStats(w), boss = isBossStage(w, i);
+  let h = (route==="dark"?`<p class="route-description">裏世界：敵が強化され、手のクセが変わる。3ターンごとに闇の力を溜め、次の攻撃が強くなる。コインは1.5倍。アルカナの配布はありません。</p>`:"")+`<p class="sub">敵は${list.length}体。1体倒すと次の敵があらわれ、こちらは最大体力の半分を回復する。${MODE_LABEL[W.mode] ? `このワールドは「${MODE_LABEL[W.mode]}」。` : ""}自分は HP${S.charId === SEAL_CH ? half(ps.max * SEAL_RATE) : ps.max}・ATK${fmt(ps.atk * (S.charId === SEAL_CH ? SEAL_RATE : 1))}（カード補正の前）。</p>`;
+  if(W.episodes?.[i])h=`<div class="info-sec"><h3>${esc(W.episodes[i].title)}</h3></div>`+h;
+  if(MODE_LABEL[W.mode])h=`<div class="info-sec"><h3>${MODE_LABEL[W.mode]}</h3><p>${MODE_HELP[W.mode]}</p></div>`+h;
   const bosses = list.filter(([t]) => TPL[t].boss);
-  if (bosses.length) h += `<div class="info-sec"><h3>ボスの特性</h3>${bosses.map(([t, hits, atk]) => enemyPrevHTML(TPL[t], `HP ${half(hits * ps.atk)}・ATK ${fmt(atk ?? W.atk)}`)).join("")}</div>`;
-  h += `<div class="info-sec"><h3>出てくる順番</h3>${list.map(([t, hits, atk], n) => enemyPrevHTML(TPL[t], `${n + 1}体目・HP ${half(hits * ps.atk)}・ATK ${fmt(atk ?? W.atk)}`)).join("")}</div>`;
-  openInfo(`${key(w, i)}${boss ? " BOSS" : ""}　${W.name}`, h, [
+  if (bosses.length) h += `<div class="info-sec"><h3>ボスの特性</h3>${bosses.map(([t, hits, atk]) => enemyPrevHTML(ROUTES.enemy(t,route), `HP ${half(hits * ps.atk)}・ATK ${fmt(atk ?? W.atk)}`)).join("")}</div>`;
+  h += `<div class="info-sec"><h3>出てくる順番</h3>${list.map(([t, hits, atk], n) => enemyPrevHTML(ROUTES.enemy(t,route), `${n + 1}体目・HP ${half(hits * ps.atk)}・ATK ${fmt(atk ?? W.atk)}`)).join("")}</div>`;
+  openInfo(`${route==="dark"?"裏 ":""}${key(w, i)}${boss ? " BOSS" : ""}　${W.name}`, h, [
     ["やめる", "", closeInfo],
-    ["出撃する", "primary", () => { closeInfo(); startBattle(w, i); }], // 進む方は右
+    ["出撃する", "primary", () => { closeInfo(); startBattle(w, i,null,route); }], // 進む方は右
   ]);
 }
 
 /* ---------- ホーム画面と下のメニュー ---------- */
 // ホームのセリフ（キャラごとに3つ。押すたび・数秒ごとにランダムで話す）
 const HOME_LINES = {
+  ...EXTRA.home,
   1: ["グーで守りを固めるぞ", "無敵の構え、いつでもいける", "どんな一撃も受け止めてみせる"],
   2: ["チョキで切り込む！", "チャージして三倍で決める", "二刀の刃、なめるなよ"],
   3: ["パーで勝って、みんなを癒やす", "無理はしないでね", "けがしたら、すぐ治すから"],
@@ -5579,20 +5692,25 @@ function homeSay(voiced) {
   const cleared=new Set(window.JQQuestCore.state(CS).cleared);
   const story=window.JQQuestContent.stories.find(s=>s.id===S.charId);
   const lines = [...(HOME_LINES[S.charId] || ["いくぞ！"]).map((text,i)=>({text,key:"home"+i})),
-    ...(story?.chapters||[]).filter(c=>cleared.has(c.id)).map(c=>({text:c.line,key:"home"+(c.number+2)}))];
+    ...(story?.chapters||[]).filter(c=>cleared.has(c.id)).map(c=>({text:c.line,key:c.voice||"home"+(c.number+2)}))];
   // 3つの中から毎回ランダム（同じセリフが続くこともある）
   const i = Math.floor(Math.random() * lines.length);
   const el = $("home-say"); el.textContent = lines[i].text; el.className = "callout home-say";
   if (voiced) playVoice(S.charId, lines[i].key, lines[i].text);
   play_(el, [{ transform: "translateX(-50%) scale(.4)", opacity: 0 }, { transform: "translateX(-50%) scale(1.08)", opacity: 1, offset: .6 }, { transform: "translateX(-50%)" }], 320, "ease-out");
 }
+function homeGesture(a){
+ const motions=['jump','G','P','win'],motion=motions[(a._homeGesture||0)%motions.length];a._homeGesture=(a._homeGesture||0)+1;
+ if(motion==='jump')pump(a);else playFrames(a,motion,{fps:4,then:'idle',hold:300});
+}
 function renderHome() {
+  document.body.classList.toggle("dark-route",stageMode()==="dark");
   const c = charOf(S.charId), rev = isRev(S.charId), eq = eqList(S.charId);
   const st = $("home-stage");
   st.querySelectorAll(".actor").forEach(n => n.remove());
   const a = makeActor("p", c); a.classList.add("home-actor"); st.appendChild(a);
   let lastHomeAction = Date.now();
-  a.onclick = () => { lastHomeAction=Date.now(); pump(a); homeSay(true); }; // 押すとセリフをボイスつきで話す
+  a.onclick = () => { lastHomeAction=Date.now(); homeGesture(a); homeSay(true); }; // 押すとセリフと全身のしぐさ
   const looks = $("home-kaede-controls"); looks.hidden = c.id !== KAEDE_CH;
   const syncLook = () => {
     looks.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.look === homeKaedeLook)));
@@ -5613,17 +5731,18 @@ function renderHome() {
   $("hm-coins").textContent = CS.coins.toLocaleString();
   // 真ん中上：クリア数と、次に挑むステージ。「開始」はそのステージの確認画面を開く
   const all = WORLDS.flatMap(w => w.stages.map((_, i) => [w.no, i]));
-  const nx = all.find(([w, i]) => !S.cleared.includes(key(w, i)));
+  const nx = all.find(([w,i])=>!stageCleared().includes(key(w,i))&&ROUTES.unlocked(S,w,i))||all.find(([w,i])=>!stageCleared().includes(key(w,i)));
   const [nw, ni] = nx || all[all.length - 1];
-  $("hm-rec").textContent = `クリア ${S.cleared.length} / ${all.length}`;
-  $("hm-stage").textContent = `${key(nw, ni)}　${WORLDS[nw - 1].name}`;
+  $("hm-rec").textContent = `${stageMode()==="dark"?"裏クリア":"クリア"} ${stageCleared().length} / ${all.length}`;
+  $("hm-stage").textContent = `${stageMode()==="dark"?"裏 ":""}${key(nw, ni)}　${routeWorld(nw).name}`;
   // 途中のステージ戦闘があれば、開始ボタンは「続きから」になる
-  const rb = S.battle && !S.battle.over ? S.battle : null;
+  const rb = S.battle && !S.battle.over && (S.battle.quest||S.battle.tower||!!S.battle.dark===(stageMode()==="dark")) ? S.battle : null;
+  $("h-start").disabled=!rb&&!ROUTES.unlocked(S,nw,ni);
   $("h-start").querySelector("b").textContent = rb ? "続きから" : "開始"; $("h-start").classList.toggle("resume", !!rb);
-  $("h-start-sub").textContent = rb ? `${rb.quest ? `個別 第${window.JQQuestCore.of(rb.quest.id).number}話` : rb.tower ? `塔 ${rb.tower.floor}階` : key(rb.w, rb.i)} ターン${rb.turn}` : nx ? `${key(nw, ni)} へ` : "全制覇！";
+  $("h-start-sub").textContent = rb ? `${rb.weekly ? rb.weekly.label : rb.quest ? `個別 第${window.JQQuestCore.of(rb.quest.id).number}話` : rb.tower ? `塔 ${rb.tower.floor}階` : `${rb.dark?"裏 ":""}${key(rb.w, rb.i)}`} ターン${rb.turn}` : !ROUTES.unlocked(S,nw,ni)?`表${nw}-5のボス撃破で解放`:nx ? `${key(nw, ni)} へ` : "全制覇！";
   $("h-start").onclick = () => (rb ? resumeBattle() : openStagePreview(nw, ni));
   // PCの左右に出す情報：次のステージの敵、キャラの能力
-  $("hm-next").innerHTML = `<h3>次の敵（${key(nw, ni)}）</h3>` + WORLDS[nw - 1].stages[ni].map(([t], n) => enemyPrevHTML(TPL[t], `${n + 1}体目`)).join("");
+  $("hm-next").innerHTML = `<h3>次の敵（${key(nw, ni)}）</h3>` + routeWorld(nw).stages[ni].map(([t], n) => enemyPrevHTML(ROUTES.enemy(t,stageMode()), `${n + 1}体目`)).join("");
   $("hm-prof").innerHTML = `<h3>${c.name}の能力</h3><p>${c.ab}</p>`;
   // ステージ背景とキャラの表示を更新。
   applyStageBg($("home-stage"), "bg/home");
@@ -5631,7 +5750,7 @@ function renderHome() {
   homeSay(true); // ホームに来たとき（ほかの画面から戻ったとき）もひとこと話す
   clearInterval(homeTimer);
   // ホームの自動動作・セリフは演出速度に関係なく22秒間隔。
-  homeTimer = setInterval(() => { if (S.screen !== "home" || document.hidden) { if (S.screen !== "home") clearInterval(homeTimer); return; } if (Date.now()-lastHomeAction < 22000) return; lastHomeAction=Date.now(); pump(a); homeSay(true); }, 1000);
+  homeTimer = setInterval(() => { if (S.screen !== "home" || document.hidden) { if (S.screen !== "home") clearInterval(homeTimer); return; } if (Date.now()-lastHomeAction < 22000) return; lastHomeAction=Date.now(); homeGesture(a); homeSay(true); }, 1000);
 }
 // スマホは :active が出ないことがあるので、指が触れている間は pressed を付ける（枠がオレンジになる）
 document.querySelectorAll(".hm-start, .hm-sub").forEach(b => {
@@ -5657,6 +5776,7 @@ $("h-abil").onclick = () => openInfo("能力", charInfoHTML(S.charId, "", eqList
 function toggleSettings(open) {
   const pop = $("settings-pop"), on = open ?? pop.hidden;
   pop.hidden = !on; document.querySelectorAll("[data-gear]").forEach(g => g.setAttribute("aria-expanded", on));
+  if(on)WEEKLY.refreshMail();
   if (!on) $("sound-settings").open = false;
 }
 $("tg-account").onclick = () => { toggleSettings(false); window.JQAccount.openPanel(); };
@@ -5673,7 +5793,12 @@ document.querySelectorAll("#bnav button").forEach(b => b.onclick = () => {
 // ホームの「続きから」：保存しておいた途中のステージ戦闘に戻る
 function resumeBattle() {
   const b = S.battle; if (!b || b.over) { renderHome(); return; }
-  WORLDS[b.w - 1].sky.forEach((c, n) => $("stage").style.setProperty(`--sky${n + 1}`, c)); applyStageBg($("stage"), `bg/w${b.w}`);
+  if(b.league){if(b.weekly.week!==WEEKLY.current().id){WEEKLY.expire();return;}WEEKLY.leagueResume();return;}
+  if(b.weekly&&b.weekly.week!==WEEKLY.current().id){toast("週が切り替わったため、前回の挑戦は終了しました");WEEKLY.expire();return;}
+  if(b.weekly&&WEEKLY.run()?.id!==b.weekly.id){S.battle=null;clearStage();saveResume();show("home");WEEKLY.open();return;}
+  if(b.weekly&&WEEKLY.run()?.id===b.weekly.id){S.charId=WEEKLY.run().char;saveProgress();}
+  else if(charOf(b.charId)){S.charId=b.charId;saveProgress();}
+  $("stage").classList.toggle("dark-stage",!!b.dark);worldOf(b).sky.forEach((c, n) => $("stage").style.setProperty(`--sky${n + 1}`, c)); applyStageBg($("stage"), `bg/w${b.w}`);
   b.busy = false; show("battle");
   EA.forEach(a => a && (a.style.visibility = "visible")); // 敵の登場の演出はしないので、すぐ見えるように
 }
@@ -5699,7 +5824,9 @@ function towerRulesOf(f) {
   if (blk < TOWER_CYCLE.length) return TOWER_CYCLE[blk] ? [TOWER_CYCLE[blk]] : [];
   const pool = TOWER_CYCLE.slice(1), rng = seededRng("tower|" + blk); // 5階ごとにランダムで2つ（だれが遊んでも同じ）
   const a = Math.floor(rng() * pool.length); let b = Math.floor(rng() * (pool.length - 1)); if (b >= a) b++;
-  return [pool[a], pool[b]];
+  const rules=[pool[a],pool[b]];
+  if(f>100){const remaining=pool.filter(r=>!rules.includes(r));rules.push(remaining[Math.floor(rng()*remaining.length)]);}
+  return rules;
 }
 function towerRuleText(rules) { return rules && rules.length ? rules.map(r => TOWER_RULES[r].name).join("＋") : "ルールなし"; }
 // その階の敵：そのワールドの雑魚から1体（5の倍数の階はボス）。「敵2体」の階は2体
@@ -5802,22 +5929,19 @@ async function towerRanking() {
   snap.forEach(c => { rows.push(Object.assign({}, c.val(), { uid: c.key })); });
   return window.JQTowerRanking.summarize(rows, fb.uid);
 }
-function towerSub() {
-  const T = towerLoad();
-  $("tw-sub").textContent = T.best || T.run ? `最高到達 ${T.best}階${T.run ? `・続きは${T.run.floor}階から` : ""}` : "1階に敵1体。勝つと30%回復して次の階へ。5階ごとにルールが変わる";
-}
+function towerSub() { $("tw-sub").textContent=""; WEEKLY.refresh(); }
 function openTower() {
   const T = towerLoad(), live = S.battle && S.battle.tower && !S.battle.over ? S.battle : null;
   const f = live ? live.tower.floor : T.run ? T.run.floor : 1, rules = towerRulesOf(f);
   const nextM = Math.max(5, Math.ceil(f / 5) * 5), nextGot = T.got.includes(nextM);
   const cyc = TOWER_CYCLE.map((r, n) => `<tr${Math.floor((f - 1) / 5) === n ? ' class="on"' : ""}><td>${n * 5 + 1}〜${n * 5 + 5}階</td><td>${r ? TOWER_RULES[r].name : "ルールなし"}</td></tr>`).join("")
-    + `<tr${f > 40 ? ' class="on"' : ""}><td>41階〜</td><td>上のルールから2つ（5階ごとに変わる）</td></tr>`;
+    + `<tr${f > 40 && f <= 100 ? ' class="on"' : ""}><td>41〜100階</td><td>上のルールから2つ（5階ごとに変わる）</td></tr><tr${f > 100 ? ' class="on"' : ""}><td>101階〜</td><td>上のルールから3つ（重複なし・5階ごとに変わる）</td></tr>`;
   const html = `<div class="tw-top"><div><span class="sub">最高到達</span><b>${T.best}階</b></div><div><span class="sub">${live ? "戦闘中" : T.run ? "続きから" : "次の挑戦"}</span><b>${f}階</b>${T.run && !live ? `<span class="sub">体力${Math.round(T.run.hpr * 100)}%・${T.run.streak}連勝</span>` : ""}</div></div>
     <div class="info-sec"><h3>${f}階のルール：${towerRuleText(rules)}</h3>${rules.length ? `<ul class="tw-rules">${rules.map(r => `<li><b>${TOWER_RULES[r].name}</b>：${TOWER_RULES[r].desc}</li>`).join("")}</ul>` : `<p class="sub">ルールなし（ならし）</p>`}</div>
     <div class="info-sec"><h3>歴代トップ10</h3><p class="sub">到達階の高い順。同じ階なら、サーバーに先に記録された順です。</p><ol class="tw-rank" id="tw-rank"><li class="sub">読み込み中…</li></ol><p class="tw-own" id="tw-own" aria-live="polite">あなたの順位を確認中…</p></div>
     <div class="info-sec"><h3>ごほうび（初めて到達したときだけ）</h3><p>5階ごとに「階数×50」コイン。25階で称号「塔の挑戦者」、50階で称号「塔の覇者」。</p>${nextGot ? "" : `<p class="sub">次のごほうび：${nextM}階で${(nextM * 50).toLocaleString()}コイン</p>`}</div>
     <details class="tw-cyc"><summary>ルールの順番</summary><table>${cyc}</table></details>
-    <p class="sub">1階に敵1体。勝つと最大体力の30%回復して次の階へ。負けたら1階からやり直し。途中でやめても、次は続きから。</p>`;
+    <p class="sub">1階に敵1体。勝つと最大体力の30%回復して次の階へ。負けたら1階からやり直し。途中でやめても、次は続きから。50階は称号の区切りで、51階以降も無限に挑戦できます。</p>`;
   const btns = live ? [["戦闘に戻る", "primary", () => { closeInfo(); resumeBattle(); }]] : [[T.run ? `${f}階から再開` : "1階から挑戦", "primary", towerGo]];
   if(T.best>=50)btns.unshift(["制覇報酬・タイトル背景","",()=>Q.rewards(S.charId)]);
   openInfo("試練の塔", html, btns);
@@ -5841,7 +5965,46 @@ function openTower() {
 // 塔はホームの右のボタンと、ロビーのパネルの両方から入れる。塔を出たら入った画面に戻る
 let towerFrom = "stage";
 $("to-tower").onclick = () => { towerFrom = "stage"; openTower(); };
-$("h-tower").onclick = () => { towerFrom = "home"; openTower(); };
+// Weekly entry replaces the tower entry, while historical tower saves stay intact.
+async function freeWeekly(){const fb=await fireDb();return window.JQFreeWeekly.create(fb.db,fb.uid,firebase.database.ServerValue.TIMESTAMP);}
+async function weeklyCall(name,data){if(window.JQPreviewWeekly)return window.JQPreviewWeekly.call(name,data);if(!window.JQAccount.user||window.JQAccount.user.isAnonymous)throw Error('account-required');const service=await freeWeekly();if(name==='weeklySubmit')return service.submit(data);if(name==='weeklyClaim')return service.claim(data.week);throw Error('unknown-call');}
+function renderLeagueBattle(){const b=S.battle,r=WEEKLY.run(),d=r?.duel;if(!b?.league||!d)return;const previous=ON;try{ON={F:d.F,side:'A',g:r.round+1,r:d.turn,pick:null,busy:b.busy,over:b.over,log:d.log,newLog:0,opp:'league:'+r.id+':'+r.round,oppNick:'CPU',myNick:profNick()};renderOnline();}finally{ON=previous;}$("stampbar").hidden=true;setHTML($("b-stage"),'<span>総当たりリーグ</span><span class="mode">第'+(r.round+1)+'/7試合</span><span class="t">ターン'+d.turn+'</span>');$("rep-hint").textContent=d.F.A.forceG?'包みの掌：このターンはグーしか出せない':'';$("b-quit").disabled=b.busy;}
+const WEEKLY=window.JQWeekly.create({$,esc,cs:()=>CS,save:saveCS,char:()=>S.charId,name:id=>charOf(id).name,ability:id=>charOf(id).ab,nick:()=>profNick(),face:charFace,hand:handImg,
+ info:openInfo,close:closeInfo,toast,home:()=>show("home"),chooseChar:()=>openChar("home"),characters:()=>CHARS,body:id=>imgSrc("chars/c"+id),
+ newRun(){if(S.battle?.weekly){S.battle=null;clearStage();saveResume();}},
+ setChar(id){S.charId=id;saveProgress();if(S.screen==="home")renderHome();},towerBest:()=>towerLoad().best,rulesText:f=>towerRuleText(towerRulesOf(f)),
+ live:id=>S.battle?.weekly?.id===id&&!S.battle.over,resume:resumeBattle,
+ leave(){const parked=CS.weekly?.parkedBattle;S.battle=parked?.battle||null;if(parked){S.charId=parked.char;delete CS.weekly.parkedBattle;saveCS();saveProgress();}clearStage();$("result").hidden=true;show("home");saveResume();},
+ async offset(){const fb=await fireDb(),snap=await withTimeout(fb.db.ref(".info/serverTimeOffset").once("value"),3000);return Number(snap.val())||0;},
+ async submit(week,score){return weeklyCall("weeklySubmit",{week,...score});},
+ async ranking(week){const fb=await fireDb(),snap=await withTimeout(fb.db.ref("jq/weekly/"+week+"/records").once("value"),6000),rows=[];snap.forEach(x=>rows.push({...x.val(),uid:x.key}));return window.JQWeeklyCore.rank(rows,fb.uid,window.JQWeeklyCore.byId(week).mode);},
+ async prizes(){if(window.JQPreviewWeekly?.prizes)return window.JQPreviewWeekly.prizes();const user=window.JQAccount.user;if(!user||user.isAnonymous)return[{...window.JQFreeWeekly.update,claimed:!!CS.weekly?.guestMailClaims?.[window.JQFreeWeekly.update.week]}];return(await freeWeekly()).prizes();},
+ async claim(week){const user=window.JQAccount.user;if(!window.JQPreviewWeekly&&(!user||user.isAnonymous)){const mail=window.JQFreeWeekly.update;if(week!==mail.week)throw Error('account-required');CS.weekly||={};CS.weekly.guestMailClaims||={};if(CS.weekly.guestMailClaims[week])return{coins:0,already:true};CS.weekly.guestMailClaims[week]=true;CS.coins+=mail.coins;saveCS();return{coins:mail.coins};}return window.JQAccount.receiveServerCards(()=>weeklyCall('weeklyClaim',{week}));},
+ leagueBattle(r){const d=r.duel;if(!d)return;if(S.battle&&!S.battle.over&&!S.battle.weekly){CS.weekly.parkedBattle={char:S.battle.charId||S.charId,battle:JSON.parse(JSON.stringify(S.battle))};saveCS();}const fresh=!S.battle?.league||S.battle.weekly.id!==r.id||S.battle.leagueRound!==r.round;if(!fresh&&S.screen==='battle'){Object.assign(S.battle,{p:d.F.A,M:d.F.A.M,turn:d.turn,busy:false});renderLeagueBattle();saveResume();return;}if(fresh)clearStage();S.online=false;S.charId=r.char;S.battle={league:true,leagueRound:r.round,w:1,i:0,dark:false,charId:r.char,p:d.F.A,M:d.F.A.M,cards:[],slots:[],queue:[],turn:d.turn,total:1,kills:0,over:false,busy:false,weekly:{id:r.id,week:r.week,mode:r.mode,label:'総当たりリーグ 第'+(r.round+1)+'/7試合'}};$("stage").classList.remove('dark-stage');WORLDS[0].sky.forEach((color,n)=>$("stage").style.setProperty('--sky'+(n+1),color));applyStageBg($("stage"),'bg/w1');show('battle');if(fresh){setCall('手を選ぼう','');sfx('start');}EA.forEach(a=>{if(a)a.style.visibility='visible';});saveResume();},
+ async leagueTurn(r,myH,otherH){const b=S.battle,d=r.duel;if(!b?.league||b.busy||b.over||!d)return null;b.busy=true;renderLeagueBattle();const P=PA,E=EA[0],active=()=>S.battle===b&&WEEKLY.run()?.id===r.id;try{for(const[a]of[[P],[E]]){relax(a);a._bubble.hidden=true;}for(const[i,word]of['じゃん','けん'].entries()){setCall(word,'');popCall();sfx('tick',i);pump(P);pump(E);await wait(360);if(!active())return null;}const previous=ON;let out;try{ON={r:d.turn,g:0};out=pvpResolve(d.F,myH,otherH,'A',seededRng(r.seed+'|duel|'+r.round+'|'+d.turn));}finally{ON=previous;}setCall('ぽん！','');popCall();sfx('pon');thrust(P,myH);thrust(E,otherH);await wait(620);if(!active())return null;P._bubble.className='bubble '+out.res;E._bubble.className='bubble '+({win:'lose',lose:'win',draw:'draw'}[out.res]);setCall({win:'かち！',lose:'まけ…',draw:'あいこ'}[out.res],out.res);popCall();const fire=it=>it.side==='A'?fx(it.ev,E,P):fx(it.ev,P,E);for(const it of out.pre){fire(it);await wait(200);if(!active())return null;}if(out.res==='win')await attack(P,E,1,false,()=>{out.imp.forEach(fire);renderLeagueBattle();});else if(out.res==='lose')await attack(E,P,-1,false,()=>{out.imp.forEach(fire);renderLeagueBattle();});else{await clash([E]);renderLeagueBattle();}if(!active())return null;for(const it of out.after){fire(it);renderLeagueBattle();await wait(260);if(!active())return null;}if(d.F.B.hp<=0)await koActor(E,1);if(d.F.A.hp<=0)await koActor(P,-1);if(!active())return null;[P,E].forEach(relax);setCall('','');return out;}finally{if(active()){b.busy=false;b.turn=d.turn;saveResume();}}},
+ leagueResult(r,winner,result,next){if(S.battle)S.battle.over=true;$("r-modal").className='modal'+(winner!==null&&winner!==r.char?' lose':'');$("r-eye").textContent='総当たりリーグ 第'+(result.round+1)+'/7試合';$("r-title").textContent=winner===null?'引き分け':winner===r.char?'勝利！':'敗北…';$("r-text").textContent='あなた vs '+charOf(result.opponent).name+'・'+result.turns+'ターン';showReward(null);const box=$("r-btns");box.innerHTML='';const btn=document.createElement('button');btn.className='btn primary';btn.textContent='順位表へ';btn.onclick=()=>{$("result").hidden=true;next();};box.append(btn);$("result").hidden=false;sfx(winner===r.char?'win':winner===null?'draw':'lose');saveResume();},
+ actor:id=>makeActor("p",charOf(id)),animate:playFrames,wait:ms=>new Promise(resolve=>setTimeout(resolve,FT(ms))),
+ fighters(a,b){const previous=ON;try{ON={g:0,r:1};return{A:mkFighter(a,[],b),B:mkFighter(b,[],a)};}finally{ON=previous;}},
+ duel(F,a,b,turn,rng){const previous=ON;try{ON={r:turn,g:0};return pvpResolve(F,a,b,"A",rng);}finally{ON=previous;}},
+ async fight(r){
+  let w,i=0,list,rules=[],mode="solo",k=1,baseStats;
+  if(r.mode==="tower"){w=towerTier(r.floor);i=(r.floor-1)%5;rules=towerRulesOf(r.floor);list=towerFloorList(r.floor);mode=rules.includes("pair")?"duo":"solo";k=towerScale(r.floor);}
+  else if(r.mode==="rush"){const plan=window.JQWeeklyCore.rushPlan(r);w=plan.world;i=4;list=WORLDS[w-1].stages[4].filter(([tk])=>TPL[tk].boss);if(!list.length)throw Error("missing-boss");if(plan.pair){list=list.slice(0,1);const safe=['gantetsu','yomi','king'].filter(tk=>tk!==list[0][0]&&TPL[tk]?.boss&&TPL[tk].abil.every(a=>['rock','rage','shield','king'].includes(a)));if(!safe.length)throw Error('no-safe-partner');const tk=safe[(r.step+(r.lap||1))%safe.length];list.push([tk,list[0][1]*.75,(WORLDS[w-1].atk)*.65]);}mode=list.length>1?"duo":"solo";k=plan.scale;baseStats={max:40,atk:5};}
+  else{w=Math.min(10,r.step+1);const W=WORLDS[w-1],kind=window.JQWeeklyCore.encounter(r),pool=[...new Map(W.stages.slice(0,4).flat().filter(([tk])=>!TPL[tk].boss).map(e=>[e[0],e])).values()],pick=n=>pool[(r.step+(r.current.col||0)+n)%pool.length];i=kind==='boss'?4:Math.min(3,r.step%4);
+   if(kind==='boss')list=W.stages[4].filter(([tk])=>TPL[tk].boss).slice(0,1);
+   else if(kind==='duo'){list=[pick(0),pick(1)];mode='duo';}
+   else if(kind==='chain'){list=[pick(0),pick(1),pick(2)];mode='solo';}
+   else{const e=pick(0),boss=W.stages[4].find(([tk])=>TPL[tk].boss);list=[[e[0],Math.min(e[1]*1.8,(boss?.[1]||e[1]*3)*.75),Math.min((e[2]??W.atk)*1.45,(boss?.[2]??W.atk*2)*.85)]];mode='solo';}
+   baseStats={max:40,atk:5};k=(.8+r.step*.045)*window.JQWeeklyCore.strength(r.lap||1);}
+  const label=r.mode==="tower"?`試練の塔 ${r.floor}階` : r.mode==="rush"?`ボスラッシュ ${r.lap||1}周目 ${r.step+1}/20`:`冒険 ${r.lap||1}周目 ${r.step+1}/10・${window.JQWeeklyCore.encounters[window.JQWeeklyCore.encounter(r)].name}`;
+  if(S.battle&&!S.battle.over&&!S.battle.weekly){CS.weekly.parkedBattle={char:S.battle.charId||S.battle.p?.extra?.char||S.charId,battle:JSON.parse(JSON.stringify(S.battle))};saveCS();saveResume();}
+  await startBattle(w,i,{floor:r.floor,rules,mode,list,k,hpr:r.hpr,streak:r.streak,baseStats,mods:r.mods,weekly:{id:r.id,week:r.week,mode:r.mode,label}});saveResume();
+ },
+ result(won,title,text,next){$("r-modal").className="modal"+(won?"":" lose");$("r-eye").textContent=won?"WEEKLY CLEAR":"CHALLENGE OVER";$("r-title").textContent=title;$("r-text").textContent=text;showReward(null);const box=$("r-btns");box.innerHTML="";const b=document.createElement("button");b.className="btn primary";b.textContent=won?"次へ":"期間限定へ";b.onclick=()=>{$("result").hidden=true;next();};box.append(b);$("result").hidden=false;b.focus();bgmStop();sfx(won?"win":"lose");if(PA)playFrames(PA,won?"win":"lose",{loop:won});}
+});
+$("h-tower").onclick=()=>WEEKLY.open();$("to-tower").onclick=()=>WEEKLY.open();
+$("tg-mailbox").onclick=()=>{toggleSettings(false);WEEKLY.mailbox();};
+
 
 /* =========================================================
    プロフィール（ニックネーム・アイコン・称号・ひとこと・オンラインの戦績）
@@ -5859,12 +6022,12 @@ function profLineGroups() {
 }
 let PROF_LINE_SET = null;
 const profLineOk = l => { PROF_LINE_SET = new Set(profLineGroups().flatMap(g => g.lines)); return typeof l === "string" && PROF_LINE_SET.has(l); };
-const ALL_TITLES = new Set([...TOWER_TITLES.map(x => x[1]), ...window.JQQuestContent.stories.map(s=>s.honor), window.JQQuestContent.allTitle, ...window.JQCoopContent.bosses.map(b=>b.title), window.JQCoopContent.allTitle]);
+const ALL_TITLES = new Set([...Object.values(ROUTES.titleNames),...TOWER_TITLES.map(x => x[1]), ...window.JQQuestContent.stories.map(s=>s.honor), window.JQQuestContent.allTitle, window.JQQuestContent.legacyAllTitle, ...window.JQCoopContent.bosses.map(b=>b.title), window.JQCoopContent.allTitle]);
 const profNick = () => { try { return (playerStorage.getItem("jq-nick") || "").trim().slice(0, 12) || "名無し"; } catch { return "名無し"; } };
 const cleanRec = r => ({ w: Math.max(0, Math.min(1e6, (r && r.w) | 0)), l: Math.max(0, Math.min(1e6, (r && r.l) | 0)), d: Math.max(0, Math.min(1e6, (r && r.d) | 0)) });
 function profLoad() {
   let p; try { p = JSON.parse(playerStorage.getItem(PROFILE_KEY) || "{}") || {}; } catch { p = {}; }
-  const owned = [...towerLoad().titles, ...window.JQQuestCore.titles(CS), ...window.JQCoopCore.titles(CS)];
+  const owned = [...ROUTES.titles(S),...towerLoad().titles, ...window.JQQuestCore.titles(CS), ...window.JQCoopCore.titles(CS)];
   return { icon: charOf(p.icon) ? p.icon : S.charId, iconVariant:p.iconVariant === "story" && window.JQQuestCore.complete(CS,p.icon) ? "story" : "normal", frame:!!p.frame && window.JQQuestCore.framed(CS,p.icon), kaedeReward:["red","blue","both"].includes(p.kaedeReward)?p.kaedeReward:"red", title: owned.includes(p.title) ? p.title : "", line: profLineOk(p.line) ? p.line : "",
     coopFrame:window.JQCoopCore.progress(CS).frame, showRec: p.showRec !== false, rec: cleanRec(p.rec) };
 }
@@ -5887,7 +6050,7 @@ function profCardHTML(p, nick, ready) {
     ${ready ? `<span class="pf-ok">準備OK</span>` : ""}</div>`;
 }
 function openProfile() {
-  const p = profLoad(), titles = [...towerLoad().titles,...window.JQQuestCore.titles(CS), ...window.JQCoopCore.titles(CS)], draft = Object.assign({}, p);
+  const p = profLoad(), titles = [...ROUTES.titles(S),...towerLoad().titles,...window.JQQuestCore.titles(CS), ...window.JQCoopCore.titles(CS)], draft = Object.assign({}, p);
   const hasStoryIcon=CHARS.some(c=>window.JQQuestCore.complete(CS,c.id));
   const icons = variant => CHARS.map(c => {const locked=variant==="story"&&!window.JQQuestCore.complete(CS,c.id);return `<button type="button" class="pf-pick${draft.icon === c.id ? " on" : ""}" data-icon="${c.id}" aria-label="${c.name}${locked?'（未解放）':''}" aria-pressed="${draft.icon === c.id}" style="color:${c.color}"${locked?' disabled':''}>${Q.face(c.id,variant==="story",false,draft.kaedeReward)}${locked?'<span class="pf-lock">未解放</span>':''}</button>`;}).join("");
   const lines = profLineGroups().map(g => `<optgroup label="${esc(g.g)}">${g.lines.map(l => `<option${l === p.line ? " selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
@@ -5981,10 +6144,11 @@ const COOP=window.JQCoop.create({$,esc,chars:CHARS,character:()=>S.charId,cs:()=
     try{ON={r:state.turn,g:0};const foe=mkFighter(0,[],0);foe.max=state.max;foe.hp=state.hp;foe.atk=boss.atk;
       if(player.coopForce) {bossHand=0;player.coopForce=false;}
       const F={A:player,B:foe},start=foe.hp;
-      const before={...player};
+      const before=JSON.parse(JSON.stringify(player));
+      foe.streak=player.ch===20?(player.coopBossStreak||0):0;
       const resolved=pvpResolve(F,myHand,bossHand,'A',seededRng(state.seed+'|'+state.turn+'|'+seed));
-      player.coopForce=!!foe.forceG;
-      return {player:F.A,damage:Math.max(0,start-F.B.hp),bossHand,effects:window.JQCoopEffects.describe({before,player:F.A,out:resolved,h:myHand,bossHand})};
+      player.coopForce=!!foe.forceG;if(player.ch===20)player.coopBossStreak=foe.streak;
+      return {player:F.A,damage:Math.max(0,start-F.B.hp),bossHand,debtPaid:resolved.extraPaid.A||0,effects:window.JQCoopEffects.describe({before,player:F.A,out:resolved,h:myHand,bossHand})};
     }finally{ON=old;}
   },afterClose(){if(S.screen==='home')renderHome();},
 });
@@ -6038,7 +6202,7 @@ $("pm-quit").onclick = () => { if (ON && ON.pre) preMatchAbort("対戦をやめ�
 function start(data) {
   if (data && data.S) {
     // クリア状況・選んでいるキャラは、進行の保存（いまの S）のほうを正とする。キャラが変わっていたら途中の戦闘は捨てる
-    const prog = { cleared: S.cleared, unlockAll: S.unlockAll, charId: S.charId };
+    const prog = { cleared: S.cleared, darkCleared:S.darkCleared, stageMode:S.stageMode, unlockAll: S.unlockAll, charId: S.charId };
     S = Object.assign({ unlockAll: false }, data.S, prog);
     if (data.S.charId !== prog.charId) S.battle = null;
     if (S.online) { S.online = false; if (S.screen === "battle") S.screen = "online"; }
@@ -6051,7 +6215,7 @@ function start(data) {
     if (data.resume) S.screen = "home"; // サイトを開き直したときはホームから。途中の戦闘はホームの「続きから」で再開
     if (!charOf(S.charId)) S.charId = 1;
   }
-  if (S.screen === "battle" && S.battle) { WORLDS[S.battle.w - 1].sky.forEach((c, n) => $("stage").style.setProperty(`--sky${n + 1}`, c)); applyStageBg($("stage"), `bg/w${S.battle.w}`); }
+  if (S.screen === "battle" && S.battle) { $("stage").classList.toggle("dark-stage",!!S.battle.dark);worldOf(S.battle).sky.forEach((c, n) => $("stage").style.setProperty(`--sky${n + 1}`, c)); applyStageBg($("stage"), `bg/w${S.battle.w}`); }
   show(S.screen);
   window.JQVisual.ready.then(warmCardArt);
   EA.forEach(a => a && (a.style.visibility = "visible"));
@@ -6084,6 +6248,7 @@ setInterval(saveResume, 3000);
 // 起動は全画像の完了を待たない。画像は届いた分から表示に反映する。
 const startWithArt = data => { start(data && data.accountUid === (window.JQAccount.user?.uid || null) ? data : loadResume()); return Promise.resolve(); };
 window.JQAccount.bind({
+  cards(value){CS=value;if(S.screen==="home")renderHome();},
   save() { saveProgress(); saveCS(); saveResume(); },
   leave() { return leaveAll(); },
   summary() { return {character:charOf(S.charId).name,cleared:S.cleared.length,coins:CS.coins,cards:CS.cards.length}; },

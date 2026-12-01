@@ -89,14 +89,15 @@
       ? 'このブラウザではログイン状態を保存できません。通常モードのChrome・Safariなどで開いてください。ゲストでは遊べます。'
       : api.persistenceStatus === 'checking' ? 'ログイン状態の保存先を確認しています…'
       : 'このブラウザではログイン状態を保持します。ログアウトしたとき、または90日間利用しなかったときに再ログインが必要です。パスワードはゲーム内に保存しません。';
+    const totalStages=50+(window.JQStoryExpansion?.worlds.reduce((n,w)=>n+w.stages.length,0)||0);
     const guest = api.guestData();
     $('account-import').hidden = !user || !Object.keys(guest).length;
     let progress = {}, cards = {};
     try { progress = JSON.parse(guest['jq-progress'] || '{}') || {}; } catch {}
     try { cards = JSON.parse(guest['jq-cards'] || '{}') || {}; } catch {}
-    $('account-guest-summary').textContent = `ゲストの進行：クリア ${Array.isArray(progress.cleared) ? progress.cleared.length : 0} / 50・所持 ${Number(cards.coins) || 0} コイン・カード ${Array.isArray(cards.cards) ? cards.cards.length : 0} 枚`;
+    $('account-guest-summary').textContent = `ゲストの進行：クリア ${Array.isArray(progress.cleared) ? progress.cleared.length : 0} / ${totalStages}・所持 ${Number(cards.coins) || 0} コイン・カード ${Array.isArray(cards.cards) ? cards.cards.length : 0} 枚`;
     const summary = api.summary();
-    $('account-summary').textContent = summary ? `${summary.character}・クリア ${summary.cleared} / 50・所持 ${summary.coins} コイン・カード ${summary.cards} 枚` : '';
+    $('account-summary').textContent = summary ? `${summary.character}・クリア ${summary.cleared} / ${totalStages}・所持 ${summary.coins} コイン・カード ${summary.cards} 枚` : '';
     if ($('boot-start')) $('boot-start').textContent = user ? 'このアカウントで冒険をはじめる' : 'ゲストで冒険をはじめる';
   }
   function showMessage(text, failed = false) { $('account-message').textContent = text; $('account-message').className = failed ? 'account-error' : ''; }

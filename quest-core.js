@@ -13,10 +13,11 @@
   }
   const complete=(cs,id)=>stories.find(s=>s.id===id)?.chapters.every(c=>state(cs).cleared.includes(c.id))||false;
   const framed=(cs,id)=>stories.find(s=>s.id===id)?.chapters.every(c=>state(cs).medals.includes(c.id))||false;
-  const all=cs=>state(cs).cleared.length===54;
+  const all=cs=>stories.every(s=>complete(cs,s.id));
+  const legacyAll=cs=>stories.filter(s=>s.id<=18).every(s=>complete(cs,s.id));
   const unlocked=(cs,id)=>{const c=of(id);return !!c&&(c.number===1||state(cs).cleared.includes(c.id.split('-')[0]+'-'+(c.number-1)));};
   const lines=(cs,id)=>stories.find(s=>s.id===id)?.chapters.filter(c=>state(cs).cleared.includes(c.id)).map(c=>c.line)||[];
-  const titles=cs=>stories.filter(s=>complete(cs,s.id)).map(s=>s.honor).concat(all(cs)?[content.allTitle]:[]);
+  const titles=cs=>stories.filter(s=>complete(cs,s.id)).map(s=>s.honor).concat(legacyAll(cs)?[content.legacyAllTitle||content.allTitle]:[],all(cs)&&content.legacyAllTitle?[content.allTitle]:[]);
   function clear(cs,id,medal) {
     const c=of(id);if(!c||!unlocked(cs,id))throw Error('Quest is locked');
     const q=state(cs),first=!q.cleared.includes(id),newMedal=!!medal&&!q.medals.includes(id);
@@ -25,6 +26,7 @@
     return {first,coins:first?c.coins:0,newMedal,chapter:c,complete:complete(cs,+id.split('-')[0]),all:all(cs)};
   }
   const goals={
+    debtCancel:n=>`後払いを勝って${n}回帳消しにする`,steal:n=>`連勝や身構えを${n}回盗む`,trap:n=>`わなを${n}回発動する`,luckHit:n=>`当たりの手で${n}回勝つ`,
     inv:n=>`無敵で攻撃を${n}回防ぐ`,charge:n=>`チャージを${n}回解放する`,heal:n=>`癒しの掌で${n}回回復する`,
     guts:()=> '不屈で踏みとどまる',streak:n=>`${n}連勝する`,draw:n=>`あいこを${n}回つなぐ`,lossWin:()=> '負けで力を蓄えた後に勝つ',
     counter:n=>`返しの刃で${n}回反撃する`,seal:()=> '相手の常時能力を封じて勝負する',force:n=>`強制したグーに${n}回勝つ`,
@@ -71,5 +73,5 @@
     if(key==='mitsuAll')return !!m.mitsuG&&!!m.mitsuC&&!!m.mitsuP;
     return (m[key]||0)>=n;
   }
-  window.JQQuestCore={of,state,complete,framed,all,unlocked,lines,titles,clear,goalText,snapshot,track,achieved};
+  window.JQQuestCore={of,state,complete,framed,all,legacyAll,unlocked,lines,titles,clear,goalText,snapshot,track,achieved};
 })();
