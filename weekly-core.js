@@ -2,15 +2,17 @@
 (function(root){
  'use strict';
  const WEEK=1814400000,BASE=Date.UTC(2026,10,29,15),MODES=['tower','rogue','tournament','rush'];
+ const SWITCH=1796113800000;
  const names={tower:'試練の塔',rogue:'ローグライク冒険',tournament:'総当たりリーグ',rush:'ボスラッシュ'};
  const boosts=[{id:'G',name:'拳の護符',text:'グーの勝ちダメージ＋30%',mods:{handG:.3}},{id:'C',name:'刃の護符',text:'チョキの勝ちダメージ＋30%',mods:{handC:.3}},{id:'P',name:'掌の護符',text:'パーの勝ちダメージ＋30%',mods:{handP:.3}},{id:'atk',name:'力のしるし',text:'攻撃力＋15%',mods:{atk:.15}},{id:'hp',name:'命のしるし',text:'最大HP＋20%・その分回復',mods:{maxHp:.2}},{id:'guard',name:'守りのしるし',text:'受けるダメージ−10%（最大50%）',mods:{dmgTaken:-.1}},{id:'heal',name:'癒しのしるし',text:'勝つたび最大HPの5%回復',mods:{winHeal:.05}}];
  const encounters={duo:{name:'2体同時',coins:60},chain:{name:'3連戦',coins:75},elite:{name:'強敵1体',coins:90},boss:{name:'ボス',coins:150}};
  function encounter(run,node=run.current){if(node?.type==='boss')return 'boss';if(['duo','chain','elite'].includes(node?.encounter))return node.encounter;const row=node?.row??run.step,col=node?.col??0;return row===0?['duo','chain','elite'][col]:['duo','chain','elite'][Math.floor(rng(run.seed+'|lap'+(run.lap||1)+'|encounter|'+row+'|'+col)()*3)];}
  const strength=lap=>Math.round((1+.15*(Math.max(1,lap)-1)+.35*Math.floor(Math.max(1,lap)/5))*100)/100;
- function season(now=Date.now()){const n=Math.floor((now-BASE)/WEEK),start=BASE+n*WEEK;return{id:'w'+n,index:n,mode:MODES[((n%4)+4)%4],start,end:start+WEEK};}
- function byId(id){if(!/^w-?\d+$/.test(id))throw Error('Invalid week');return season(BASE+Number(id.slice(1))*WEEK);}
+ function season(now=Date.now()){const n=now<SWITCH?Math.floor((now-BASE)/WEEK):1+Math.floor((now-BASE)/WEEK);return byId('w'+n);}
+ function byId(id){if(!/^w-?\d+$/.test(id))throw Error('Invalid week');const n=Number(id.slice(1)),start=n===1?SWITCH:BASE+(n>1?n-1:n)*WEEK,end=n===0?SWITCH:n===1?BASE+WEEK:start+WEEK;return{id,index:n,mode:MODES[((n%4)+4)%4],start,end};}
  function rng(seed){let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=(Math.imul(h,1664525)+1013904223)|0;return(h>>>0)/4294967296;};}
- function reward(rank){return rank===1?5000:rank===2?3000:rank===3?2000:rank>=4&&rank<=10?1000:0;}
+ function reward(rank,week){if(week==='w0')return rank===1?3000:rank===2?2000:rank===3?1500:rank>=4&&rank<=10?1000:0;return rank===1?5000:rank===2?3000:rank===3?2000:rank>=4&&rank<=10?1000:0;}
+ function clearReward(run){if(run.mode==='tower')return run.floor%5===0?30:20;if(run.mode==='rogue')return run.current?.type==='boss'?30:20;return ['rush','tournament'].includes(run.mode)?30:0;}
  function valid(r,mode){const max={tower:9999,rogue:1000000,tournament:21,rush:1000000}[mode];return !!r&&Number.isInteger(r.progress)&&r.progress>=(mode==='tournament'?0:1)&&r.progress<=max&&Number.isInteger(r.turns)&&r.turns>=1&&r.turns<=1000000&&Number.isFinite(r.t)&&r.t>=0;}
  function better(a,b){return !b||a.progress>b.progress||a.progress===b.progress&&a.turns<b.turns;}
  function rank(records,uid,mode){const rows=records.filter(r=>valid(r,mode)).map(r=>({...r,n:String(r.n||'名無し').slice(0,12),me:r.uid===uid}));rows.sort((a,b)=>b.progress-a.progress||a.turns-b.turns||a.t-b.t||String(a.uid).localeCompare(String(b.uid),'en'));rows.forEach((r,i)=>r.rank=i+1);return{top:rows.slice(0,10),mine:rows.find(r=>r.me)||null,total:rows.length};}
@@ -36,5 +38,5 @@
  function leagueRecord(run,round,a,b,winner,turns){const l=league(run);if(!l.rounds[round]?.some(p=>p[0]===a&&p[1]===b)||![null,a,b].includes(winner)||l.results.some(x=>x.round===round&&x.a===a&&x.b===b))throw Error('Invalid league result');l.results.push({round,a,b,winner,turns});}
  function standings(run){const l=league(run),rows=l.players.map(ch=>({ch,played:0,wins:0,draws:0,losses:0,points:0}));for(const x of l.results)for(const ch of[x.a,x.b]){const r=rows.find(r=>r.ch===ch);r.played++;if(x.winner===null){r.draws++;r.points++;}else if(x.winner===ch){r.wins++;r.points+=3;}else r.losses++;}rows.sort((a,b)=>b.points-a.points||b.wins-a.wins||l.players.indexOf(a.ch)-l.players.indexOf(b.ch));rows.forEach((r,i)=>r.rank=i&&r.points===rows[i-1].points&&r.wins===rows[i-1].wins?rows[i-1].rank:i+1);return rows;}
  function score(run){return{progress:run.progress,turns:run.turns};}
- root.JQWeeklyCore=Object.freeze({WEEK,BASE,MODES,names,rushPlan,league,leagueRecord,standings,boosts,encounters,encounter,strength,nextLap,shop,canBuy,buy,season,byId,rng,reward,rank,better,valid,map,create,reachable,offer,node,advance,victory,score});
+ root.JQWeeklyCore=Object.freeze({WEEK,BASE,SWITCH,MODES,names,rushPlan,league,leagueRecord,standings,boosts,encounters,encounter,strength,nextLap,shop,canBuy,buy,season,byId,rng,reward,clearReward,rank,better,valid,map,create,reachable,offer,node,advance,victory,score});
 })(typeof window!=='undefined'?window:globalThis);
