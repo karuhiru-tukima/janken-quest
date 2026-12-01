@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow"><!-- 身内だけで遊ぶ間は、検索結果に出さない -->
 <script>
   // この版の番号。公開するたびに bump-version.ps1 で上げる（画像やファイルを版ごとに別のアドレスで読み、古い保存を使わないため）
-  window.JQ_VER = "2026-12-01-0008";
+  window.JQ_VER = "2026-12-01-0009";
   // 画像を変更していない更新では、再ダウンロードせず保存済みの画像を使う。
   window.JQ_ASSET_VER = "2026-11-08-0045";
-  window.JQ_MOTION_VER = "2026-12-01-0008";
+  window.JQ_MOTION_VER = "2026-12-01-0009";
   // 起動するたびに1回だけ、毎回ちがうアドレスで読み込み直して、保存された古いページ（GitHub Pages やホーム画面アプリ）を使わせない。
   // 版の番号を上げ忘れても更新が入る。?r= が付いているとき（読み直した後）や枠（view.html）の中では何もしない
   (function () {
@@ -1651,8 +1651,8 @@ body.on-home .wrap { padding-top: 10px; }
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<link rel="stylesheet" href="weekly.css?v=2026-12-01-0008">
-<link rel="stylesheet" href="weekly-route.css?v=2026-12-01-0008">
+<link rel="stylesheet" href="weekly.css?v=2026-12-01-0009">
+<link rel="stylesheet" href="weekly-route.css?v=2026-12-01-0009">
 <script>
 // ▼ Firebase コンソールの「マイアプリ → SDK の設定と構成」の firebaseConfig をここに貼る
 const FIREBASE_CONFIG = {
@@ -5979,7 +5979,7 @@ const WEEKLY=window.JQWeekly.create({$,esc,cs:()=>CS,save:saveCS,char:()=>S.char
  async submit(week,score){return weeklyCall("weeklySubmit",{week,...score});},
  async ranking(week){const fb=await fireDb(),snap=await withTimeout(fb.db.ref("jq/weekly/"+week+"/records").once("value"),6000),rows=[];snap.forEach(x=>rows.push({...x.val(),uid:x.key}));return window.JQWeeklyCore.rank(rows,fb.uid,window.JQWeeklyCore.byId(week).mode);},
  async prizes(){if(window.JQPreviewWeekly?.prizes)return window.JQPreviewWeekly.prizes();const user=window.JQAccount.user;if(!user||user.isAnonymous)return[{...window.JQFreeWeekly.update,claimed:!!CS.weekly?.guestMailClaims?.[window.JQFreeWeekly.update.week]}];return(await freeWeekly()).prizes();},
- async claim(week){const user=window.JQAccount.user;if(!window.JQPreviewWeekly&&(!user||user.isAnonymous)){const mail=window.JQFreeWeekly.update;if(week!==mail.week)throw Error('account-required');CS.weekly||={};CS.weekly.guestMailClaims||={};if(CS.weekly.guestMailClaims[week])return{coins:0,already:true};CS.weekly.guestMailClaims[week]=true;CS.coins+=mail.coins;saveCS();return{coins:mail.coins};}return window.JQAccount.receiveServerCards(()=>weeklyCall('weeklyClaim',{week}));},
+ async claim(week){const user=window.JQAccount.user;if(!window.JQPreviewWeekly&&(!user||user.isAnonymous)){const mail=window.JQFreeWeekly.update;if(week!==mail.week)throw Error('account-required');CS.weekly||={};CS.weekly.guestMailClaims||={};if(CS.weekly.guestMailClaims[week])return{coins:0,already:true};CS.weekly.guestMailClaims[week]=true;CS.coins+=mail.coins;saveCS();if(S.screen==='home')renderHome();return{coins:mail.coins};}const result=await window.JQAccount.receiveServerCards(()=>weeklyCall('weeklyClaim',{week}));if(S.screen==='home')renderHome();return result;},
  leagueBattle(r){const d=r.duel;if(!d)return;if(S.battle&&!S.battle.over&&!S.battle.weekly){CS.weekly.parkedBattle={char:S.battle.charId||S.charId,battle:JSON.parse(JSON.stringify(S.battle))};saveCS();}const fresh=!S.battle?.league||S.battle.weekly.id!==r.id||S.battle.leagueRound!==r.round;if(!fresh&&S.screen==='battle'){Object.assign(S.battle,{p:d.F.A,M:d.F.A.M,turn:d.turn,busy:false});renderLeagueBattle();saveResume();return;}if(fresh)clearStage();S.online=false;S.charId=r.char;S.battle={league:true,leagueRound:r.round,w:1,i:0,dark:false,charId:r.char,p:d.F.A,M:d.F.A.M,cards:[],slots:[],queue:[],turn:d.turn,total:1,kills:0,over:false,busy:false,weekly:{id:r.id,week:r.week,mode:r.mode,label:'総当たりリーグ 第'+(r.round+1)+'/7試合'}};$("stage").classList.remove('dark-stage');WORLDS[0].sky.forEach((color,n)=>$("stage").style.setProperty('--sky'+(n+1),color));applyStageBg($("stage"),'bg/w1');show('battle');if(fresh){setCall('手を選ぼう','');sfx('start');}EA.forEach(a=>{if(a)a.style.visibility='visible';});saveResume();},
  async leagueTurn(r,myH,otherH){const b=S.battle,d=r.duel;if(!b?.league||b.busy||b.over||!d)return null;b.busy=true;renderLeagueBattle();const P=PA,E=EA[0],active=()=>S.battle===b&&WEEKLY.run()?.id===r.id;try{for(const[a]of[[P],[E]]){relax(a);a._bubble.hidden=true;}for(const[i,word]of['じゃん','けん'].entries()){setCall(word,'');popCall();sfx('tick',i);pump(P);pump(E);await wait(360);if(!active())return null;}const previous=ON;let out;try{ON={r:d.turn,g:0};out=pvpResolve(d.F,myH,otherH,'A',seededRng(r.seed+'|duel|'+r.round+'|'+d.turn));}finally{ON=previous;}setCall('ぽん！','');popCall();sfx('pon');thrust(P,myH);thrust(E,otherH);await wait(620);if(!active())return null;P._bubble.className='bubble '+out.res;E._bubble.className='bubble '+({win:'lose',lose:'win',draw:'draw'}[out.res]);setCall({win:'かち！',lose:'まけ…',draw:'あいこ'}[out.res],out.res);popCall();const fire=it=>it.side==='A'?fx(it.ev,E,P):fx(it.ev,P,E);for(const it of out.pre){fire(it);await wait(200);if(!active())return null;}if(out.res==='win')await attack(P,E,1,false,()=>{out.imp.forEach(fire);renderLeagueBattle();});else if(out.res==='lose')await attack(E,P,-1,false,()=>{out.imp.forEach(fire);renderLeagueBattle();});else{await clash([E]);renderLeagueBattle();}if(!active())return null;for(const it of out.after){fire(it);renderLeagueBattle();await wait(260);if(!active())return null;}if(d.F.B.hp<=0)await koActor(E,1);if(d.F.A.hp<=0)await koActor(P,-1);if(!active())return null;[P,E].forEach(relax);setCall('','');return out;}finally{if(active()){b.busy=false;b.turn=d.turn;saveResume();}}},
  leagueResult(r,winner,result,next){if(S.battle)S.battle.over=true;$("r-modal").className='modal'+(winner!==null&&winner!==r.char?' lose':'');$("r-eye").textContent='総当たりリーグ 第'+(result.round+1)+'/7試合';$("r-title").textContent=winner===null?'引き分け':winner===r.char?'勝利！':'敗北…';$("r-text").textContent='あなた vs '+charOf(result.opponent).name+'・'+result.turns+'ターン';showReward(null);const box=$("r-btns");box.innerHTML='';const btn=document.createElement('button');btn.className='btn primary';btn.textContent='順位表へ';btn.onclick=()=>{$("result").hidden=true;next();};box.append(btn);$("result").hidden=false;sfx(winner===r.char?'win':winner===null?'draw':'lose');saveResume();},
